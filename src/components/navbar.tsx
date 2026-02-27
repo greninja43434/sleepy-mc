@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Menu, Gamepad2, Trophy, Info, BrainCircuit, Store, Settings, ArrowLeftRight, User as UserIcon } from "lucide-react";
+import { Menu, Gamepad2, Trophy, Info, BrainCircuit, Store, Settings, ArrowLeftRight, User as UserIcon, Moon } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useState, useEffect } from "react";
 
@@ -41,8 +41,10 @@ export function Navbar() {
       <div className="container mx-auto px-4 flex h-16 items-center justify-between">
         <div className="flex items-center gap-2">
           <Link href="/" className="flex items-center gap-2 font-bold text-xl text-primary hover:opacity-80 transition-opacity">
-            <span className="p-1.5 bg-primary text-primary-foreground rounded-lg">💤</span>
-            <span>Sleepy MC</span>
+            <span className="p-1.5 bg-primary text-primary-foreground rounded-lg flex items-center gap-1">
+              💤 <Moon className="w-4 h-4" />
+            </span>
+            <span className="tracking-tight">Sleepy <span className="text-accent">Zzz</span> MC</span>
           </Link>
           <div className="hidden md:flex ml-8 gap-1">
             {navLinks.map((link) => (

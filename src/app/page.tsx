@@ -5,7 +5,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Copy, Users, Zap, Pickaxe, Coins, Globe } from "lucide-react";
+import { Copy, Users, Zap, Pickaxe, Coins, Globe, Moon } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import Link from "next/link";
@@ -28,8 +28,8 @@ export default function Home() {
   return (
     <div className="flex flex-col w-full">
       {/* Hero Section */}
-      <section className="relative h-[90vh] flex items-center justify-center overflow-hidden bg-primary">
-        <div className="absolute inset-0 opacity-70">
+      <section className="relative h-[90vh] flex items-center justify-center overflow-hidden bg-black">
+        <div className="absolute inset-0 opacity-80">
           {heroImage && (
             <Image
               src={heroImage.imageUrl}
@@ -45,11 +45,12 @@ export default function Home() {
           <Badge className="mb-4 bg-accent text-white py-1 px-4 text-sm animate-bounce">
             SERVER IS ONLINE 🟢
           </Badge>
-          <h1 className="text-5xl md:text-7xl font-extrabold text-white mb-6 drop-shadow-2xl tracking-tight">
-            WELCOME TO <span className="text-accent">SLEEPY MC</span>
+          <h1 className="text-5xl md:text-8xl font-black text-white mb-6 drop-shadow-2xl tracking-tighter uppercase italic">
+            SLEEPY <span className="text-accent">Zzz</span> MC
           </h1>
-          <p className="text-xl md:text-2xl text-white/95 mb-10 max-w-2xl mx-auto font-medium drop-shadow-xl">
-            The Ultimate Economy Survival Experience. Grind, Trade, and Become the Richest.
+          <p className="text-xl md:text-2xl text-white/95 mb-10 max-w-2xl mx-auto font-bold drop-shadow-xl tracking-wide">
+            THE ULTIMATE ECONOMY SURVIVAL EMPIRE. <br/>
+            <span className="text-accent">GRIND. TRADE. DOMINATE.</span>
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -62,13 +63,13 @@ export default function Home() {
                 <Copy className="w-5 h-5" />
               </div>
             </div>
-            <Button variant="outline" size="lg" className="rounded-full text-white border-white hover:bg-white/10 px-8 h-14 text-lg" asChild>
-              <a href="https://discord.gg/U6SQPBFNUd" target="_blank">Join Discord</a>
+            <Button variant="outline" size="lg" className="rounded-full text-white border-white hover:bg-white/10 px-8 h-14 text-lg font-bold" asChild>
+              <a href="https://discord.gg/U6SQPBFNUd" target="_blank">JOIN DISCORD</a>
             </Button>
           </div>
           
-          <p className="mt-8 text-white/80 font-medium drop-shadow-md">
-            Version: <span className="text-white">1.7+</span> | Gamemodes: <span className="text-white">Economy, Survival, Bedwars, Skyblock, Factions</span>
+          <p className="mt-12 text-white/80 font-black drop-shadow-md flex items-center justify-center gap-3">
+            <Moon className="w-5 h-5 text-accent" /> VERSION 1.7+ | ALL GAMEMODES INCLUDED
           </p>
         </div>
       </section>
@@ -126,14 +127,14 @@ export default function Home() {
       <section className="py-24">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-primary mb-4">Why Play on Sleepy MC?</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
+            <h2 className="text-4xl font-bold text-primary mb-4 italic uppercase">Why Play on Sleepy Zzz MC?</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto font-medium">
               We offer a unique survival experience with deep economic mechanics and a friendly community.
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div className="relative aspect-video rounded-3xl overflow-hidden shadow-2xl bg-muted">
+            <div className="relative aspect-video rounded-3xl overflow-hidden shadow-2xl bg-muted border-4 border-accent">
               {economyImage && (
                 <Image 
                   src={economyImage.imageUrl} 
@@ -146,28 +147,28 @@ export default function Home() {
             </div>
             <div className="space-y-8">
               <div className="flex gap-6">
-                <div className="shrink-0 w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center font-bold">1</div>
+                <div className="shrink-0 w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center font-bold text-xl shadow-lg">1</div>
                 <div>
-                  <h3 className="text-xl font-bold mb-2">Build Shops & Trade</h3>
+                  <h3 className="text-xl font-bold mb-2 uppercase tracking-tight">Build Shops & Trade</h3>
                   <p className="text-muted-foreground">Every player has the chance to become a tycoon. Create your own shops and trade with others to increase your wealth.</p>
                 </div>
               </div>
               <div className="flex gap-6">
-                <div className="shrink-0 w-12 h-12 bg-accent text-white rounded-full flex items-center justify-center font-bold">2</div>
+                <div className="shrink-0 w-12 h-12 bg-accent text-white rounded-full flex items-center justify-center font-bold text-xl shadow-lg">2</div>
                 <div>
-                  <h3 className="text-xl font-bold mb-2">Ranks: Grind or Buy</h3>
+                  <h3 className="text-xl font-bold mb-2 uppercase tracking-tight">Ranks: Grind or Buy</h3>
                   <p className="text-muted-foreground">We believe in fairness. All ranks can be earned through gameplay or purchased to support the server.</p>
                 </div>
               </div>
               <div className="flex gap-6">
-                <div className="shrink-0 w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center font-bold">3</div>
+                <div className="shrink-0 w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center font-bold text-xl shadow-lg">3</div>
                 <div>
-                  <h3 className="text-xl font-bold mb-2">Friendly Community</h3>
+                  <h3 className="text-xl font-bold mb-2 uppercase tracking-tight">Active Community</h3>
                   <p className="text-muted-foreground">Join a community of builders, devs, and grinders. Our staff is always active and ready to help.</p>
                 </div>
               </div>
-              <Button size="lg" className="mt-4 bg-primary px-8" asChild>
-                <Link href="/info">View All Rules & Features</Link>
+              <Button size="lg" className="mt-4 bg-primary px-8 font-bold h-14 rounded-full" asChild>
+                <Link href="/info">VIEW SERVER RULES</Link>
               </Button>
             </div>
           </div>
@@ -177,27 +178,23 @@ export default function Home() {
       {/* Join Section */}
       <section className="bg-primary text-white py-24">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-4xl font-bold mb-8 italic">DON’T SLEEP ON SLEEPY MC — GET RICH OR STAY BROKE 💸</h2>
-          <div className="flex flex-col md:flex-row items-center justify-center gap-8 max-w-4xl mx-auto">
-            <Card className="bg-white/10 border-white/20 text-white flex-1 hover:bg-white/20 transition-all cursor-pointer" onClick={copyIp} asChild>
-              <div>
-                <CardHeader>
-                  <Globe className="w-12 h-12 mx-auto mb-4 text-accent" />
-                  <CardTitle>Join the Server</CardTitle>
-                  <p className="text-white/70 text-sm">Copy IP and join today</p>
-                </CardHeader>
-                <CardContent className="font-mono text-xl">{serverIp}</CardContent>
+          <h2 className="text-4xl md:text-5xl font-black mb-8 italic uppercase tracking-tighter">DON’T SLEEP ON SLEEPY MC — GET RICH OR STAY BROKE 💸</h2>
+          <div className="flex flex-col md:flex-row items-center justify-center gap-8 max-w-4xl mx-auto mt-12">
+            <Card className="bg-white/10 border-white/20 text-white flex-1 hover:bg-white/20 transition-all cursor-pointer group" onClick={copyIp} asChild>
+              <div className="p-8">
+                <Globe className="w-16 h-16 mx-auto mb-6 text-accent group-hover:scale-110 transition-transform" />
+                <CardTitle className="mb-2">SERVER IP</CardTitle>
+                <p className="text-white/70 text-sm mb-4">Click to copy address</p>
+                <div className="font-mono text-2xl font-black text-accent">{serverIp}</div>
               </div>
             </Card>
             
-            <Card className="bg-white/10 border-white/20 text-white flex-1 hover:bg-white/20 transition-all cursor-pointer" asChild>
-              <a href="https://discord.gg/U6SQPBFNUd" target="_blank">
-                <CardHeader>
-                  <Users className="w-12 h-12 mx-auto mb-4 text-white" />
-                  <CardTitle>Join Discord</CardTitle>
-                  <p className="text-white/70 text-sm">Join our 24/7 community hub</p>
-                </CardHeader>
-                <CardContent className="text-xl">discord.gg/U6SQPBFNUd</CardContent>
+            <Card className="bg-white/10 border-white/20 text-white flex-1 hover:bg-white/20 transition-all cursor-pointer group" asChild>
+              <a href="https://discord.gg/U6SQPBFNUd" target="_blank" className="p-8">
+                <Users className="w-16 h-16 mx-auto mb-6 text-white group-hover:scale-110 transition-transform" />
+                <CardTitle className="mb-2">DISCORD HUB</CardTitle>
+                <p className="text-white/70 text-sm mb-4">Join our 24/7 community</p>
+                <div className="text-2xl font-black">JOIN COMMUNITY</div>
               </a>
             </Card>
           </div>
