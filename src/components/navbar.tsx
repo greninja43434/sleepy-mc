@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Menu, Gamepad2, Trophy, Info, BrainCircuit, Store, Settings } from "lucide-react";
+import { Menu, Gamepad2, Trophy, Info, BrainCircuit, Store, Settings, ArrowLeftRight } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useState } from "react";
 
@@ -13,6 +13,7 @@ export function Navbar() {
     { name: "Overview", href: "/", icon: <Gamepad2 className="w-4 h-4" /> },
     { name: "Leaderboards", href: "/leaderboards", icon: <Trophy className="w-4 h-4" /> },
     { name: "Info Hub", href: "/info", icon: <Info className="w-4 h-4" /> },
+    { name: "Trading Center", href: "/trading", icon: <ArrowLeftRight className="w-4 h-4" /> },
     { name: "Economy Advisor", href: "/advisor", icon: <BrainCircuit className="w-4 h-4" /> },
     { name: "Settings", href: "/settings", icon: <Settings className="w-4 h-4" /> },
   ];
