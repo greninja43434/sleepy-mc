@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -33,6 +34,8 @@ export function Navbar() {
     { name: "Settings", href: "/settings", icon: <Settings className="w-4 h-4" /> },
   ];
 
+  const tebexStoreUrl = "https://sleepy-smp.tebex.io/";
+
   return (
     <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto px-4 flex h-16 items-center justify-between">
@@ -62,10 +65,10 @@ export function Navbar() {
               </Link>
             </Button>
             <Button variant="default" className="gap-2 bg-accent hover:bg-accent/90" asChild>
-              <Link href="/store">
+              <a href={tebexStoreUrl} target="_blank" rel="noopener noreferrer">
                 <Store className="w-4 h-4" />
                 Store
-              </Link>
+              </a>
             </Button>
           </div>
 
@@ -98,9 +101,9 @@ export function Navbar() {
                   {user ? user.username : "Account Login"}
                 </Link>
                 <Button className="w-full justify-start gap-3 bg-accent hover:bg-accent/90 mt-4" asChild>
-                  <Link href="/store" onClick={() => setIsOpen(false)}>
+                  <a href={tebexStoreUrl} target="_blank" rel="noopener noreferrer" onClick={() => setIsOpen(false)}>
                     <Store className="w-4 h-4" /> Store
-                  </Link>
+                  </a>
                 </Button>
               </div>
             </SheetContent>

@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -28,7 +29,7 @@ export default function Home() {
     <div className="flex flex-col w-full">
       {/* Hero Section */}
       <section className="relative h-[80vh] flex items-center justify-center overflow-hidden bg-primary">
-        <div className="absolute inset-0 opacity-40">
+        <div className="absolute inset-0 opacity-60">
           {heroImage && (
             <Image
               src={heroImage.imageUrl}
