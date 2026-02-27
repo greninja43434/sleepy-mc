@@ -10,6 +10,13 @@ import { User, Mail, Lock, LogIn, UserPlus, LogOut } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useRouter } from "next/navigation";
 
+interface RegisteredUser {
+  username: string;
+  email: string;
+  password: string;
+  createdAt: string;
+}
+
 export default function LoginPage() {
   const [isLogin, setIsLogin] = useState(true);
   const [username, setUsername] = useState("");
@@ -29,34 +36,99 @@ export default function LoginPage() {
   const handleAuth = (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!isLogin && password !== confirmPassword) {
+    // Get the "database" of registered users
+    const registeredUsersJson = localStorage.getItem("sleepy_registered_users");
+    const registeredUsers: RegisteredUser[] = registeredUsersJson ? JSON.parse(registeredUsersJson) : [];
+
+    if (isLogin) {
+      // LOGIN LOGIC
+      const foundUser = registeredUsers.find(
+        (u) => u.username.toLowerCase() === username.toLowerCase() && u.password === password
+      );
+
+      if (!foundUser) {
+        toast({
+          title: "Login Failed",
+          description: "Invalid username or password. Please register if you haven't already.",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      const sessionData = { 
+        username: foundUser.username, 
+        email: foundUser.email, 
+        loggedInAt: new Date().toISOString() 
+      };
+      localStorage.setItem("sleepy_user", JSON.stringify(sessionData));
+      setUser(sessionData);
+
       toast({
-        title: "Passwords do not match",
-        description: "Please ensure both password fields are identical.",
-        variant: "destructive",
+        title: "Welcome back!",
+        description: `Successfully logged in as ${foundUser.username}.`,
       });
-      return;
-    }
+      router.push("/");
 
-    if (!username || !password || (!isLogin && !email)) {
+    } else {
+      // REGISTRATION LOGIC
+      if (password !== confirmPassword) {
+        toast({
+          title: "Passwords do not match",
+          description: "Please ensure both password fields are identical.",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      if (!username || !password || !email) {
+        toast({
+          title: "Missing Information",
+          description: "Please fill in all required fields.",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      // Check if user already exists
+      const userExists = registeredUsers.some(
+        (u) => u.username.toLowerCase() === username.toLowerCase() || u.email.toLowerCase() === email.toLowerCase()
+      );
+
+      if (userExists) {
+        toast({
+          title: "Account exists",
+          description: "A user with that username or email already exists.",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      const newUser: RegisteredUser = {
+        username,
+        email,
+        password,
+        createdAt: new Date().toISOString()
+      };
+
+      // Save to "database"
+      registeredUsers.push(newUser);
+      localStorage.setItem("sleepy_registered_users", JSON.stringify(registeredUsers));
+
+      // Create session
+      const sessionData = { 
+        username: newUser.username, 
+        email: newUser.email, 
+        loggedInAt: newUser.createdAt 
+      };
+      localStorage.setItem("sleepy_user", JSON.stringify(sessionData));
+      setUser(sessionData);
+
       toast({
-        title: "Missing Information",
-        description: "Please fill in all required fields.",
-        variant: "destructive",
+        title: "Account Created!",
+        description: `Successfully registered as ${username}. Welcome to Sleepy MC!`,
       });
-      return;
+      router.push("/");
     }
-
-    const userData = { username, email: email || "user@sleepymc.zyvior.com", loggedInAt: new Date().toISOString() };
-    localStorage.setItem("sleepy_user", JSON.stringify(userData));
-    setUser(userData);
-
-    toast({
-      title: isLogin ? "Welcome back!" : "Account Created!",
-      description: `Successfully ${isLogin ? "logged in" : "registered"} as ${username}.`,
-    });
-    
-    router.push("/");
   };
 
   const handleLogout = () => {
