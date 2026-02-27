@@ -28,8 +28,8 @@ export default function Home() {
   return (
     <div className="flex flex-col w-full">
       {/* Hero Section */}
-      <section className="relative h-[90vh] flex items-center justify-center overflow-hidden bg-black">
-        <div className="absolute inset-0 opacity-70">
+      <section className="relative h-[80vh] flex items-center justify-center overflow-hidden bg-black">
+        <div className="absolute inset-0 opacity-60">
           {heroImage && (
             <Image
               src={heroImage.imageUrl}
@@ -42,24 +42,23 @@ export default function Home() {
           )}
         </div>
         <div className="relative z-10 container mx-auto px-4 text-center">
-          <Badge className="mb-4 bg-accent text-white py-1 px-4 text-sm animate-bounce">
+          <Badge className="mb-4 bg-primary text-white py-1 px-4 text-sm">
             SERVER IS ONLINE 🟢
           </Badge>
-          <h1 className="text-5xl md:text-8xl font-black text-white mb-6 drop-shadow-2xl tracking-tighter uppercase italic">
-            SLEEPY <span className="text-accent">Zzz</span> MC
+          <h1 className="text-6xl md:text-9xl font-black text-white mb-6 drop-shadow-2xl tracking-tighter uppercase">
+            SLEEPY MC
           </h1>
-          <p className="text-xl md:text-2xl text-white/95 mb-10 max-w-2xl mx-auto font-bold drop-shadow-xl tracking-wide">
-            THE ULTIMATE ECONOMY SURVIVAL EMPIRE. <br/>
-            <span className="text-accent">GRIND. TRADE. DOMINATE.</span>
+          <p className="text-xl md:text-3xl text-white/95 mb-10 max-w-2xl mx-auto font-bold drop-shadow-xl tracking-tight">
+            The Ultimate Economy Experience.
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <div 
               onClick={copyIp}
-              className="group cursor-pointer flex items-center gap-4 bg-white p-2 pl-6 rounded-full shadow-2xl border-2 border-accent transition-all hover:scale-105 active:scale-95"
+              className="group cursor-pointer flex items-center gap-4 bg-white p-2 pl-6 rounded-full shadow-2xl transition-all hover:scale-105 active:scale-95"
             >
-              <span className="text-primary font-bold text-lg md:text-xl tracking-wide">{serverIp}</span>
-              <div className="bg-accent p-3 rounded-full text-white">
+              <span className="text-primary font-bold text-lg md:text-xl">{serverIp}</span>
+              <div className="bg-primary p-3 rounded-full text-white">
                 <Copy className="w-5 h-5" />
               </div>
             </div>
@@ -68,8 +67,8 @@ export default function Home() {
             </Button>
           </div>
           
-          <p className="mt-12 text-white/80 font-black drop-shadow-md flex items-center justify-center gap-3">
-            <Moon className="w-5 h-5 text-accent" /> VERSION 1.12+ | ALL GAMEMODES INCLUDED
+          <p className="mt-12 text-white/80 font-bold drop-shadow-md">
+            VERSION 1.12+ | JOIN THE COMMUNITY
           </p>
         </div>
       </section>
@@ -78,7 +77,7 @@ export default function Home() {
       <section className="bg-secondary py-20 border-y">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <Card className="border-none shadow-lg bg-white/80 dark:bg-black/80 backdrop-blur">
+            <Card className="border-none shadow-lg">
               <CardHeader className="flex flex-row items-center gap-4">
                 <div className="p-3 bg-primary/10 rounded-xl text-primary">
                   <Coins className="w-8 h-8" />
@@ -92,7 +91,7 @@ export default function Home() {
               </CardContent>
             </Card>
             
-            <Card className="border-none shadow-lg bg-white/80 dark:bg-black/80 backdrop-blur">
+            <Card className="border-none shadow-lg">
               <CardHeader className="flex flex-row items-center gap-4">
                 <div className="p-3 bg-accent/10 rounded-xl text-accent">
                   <Pickaxe className="w-8 h-8" />
@@ -106,7 +105,7 @@ export default function Home() {
               </CardContent>
             </Card>
 
-            <Card className="border-none shadow-lg bg-white/80 dark:bg-black/80 backdrop-blur">
+            <Card className="border-none shadow-lg">
               <CardHeader className="flex flex-row items-center gap-4">
                 <div className="p-3 bg-primary/10 rounded-xl text-primary">
                   <Zap className="w-8 h-8" />
@@ -127,14 +126,14 @@ export default function Home() {
       <section className="py-24">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-primary mb-4 italic uppercase">Why Play on Sleepy Zzz MC?</h2>
+            <h2 className="text-4xl font-bold text-primary mb-4 uppercase">Why Play on Sleepy MC?</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto font-medium">
               We offer a unique survival experience with deep economic mechanics and a friendly community.
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div className="relative aspect-video rounded-3xl overflow-hidden shadow-2xl bg-muted border-4 border-accent">
+            <div className="relative aspect-video rounded-3xl overflow-hidden shadow-2xl bg-muted border">
               {economyImage && (
                 <Image 
                   src={economyImage.imageUrl} 
@@ -178,14 +177,14 @@ export default function Home() {
       {/* Join Section */}
       <section className="bg-primary text-white py-24">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-4xl md:text-5xl font-black mb-8 italic uppercase tracking-tighter">DON’T SLEEP ON SLEEPY MC — GET RICH OR STAY BROKE 💸</h2>
+          <h2 className="text-4xl md:text-5xl font-black mb-8 uppercase tracking-tighter">JOIN SLEEPY MC TODAY</h2>
           <div className="flex flex-col md:flex-row items-center justify-center gap-8 max-w-4xl mx-auto mt-12">
             <Card className="bg-white/10 border-white/20 text-white flex-1 hover:bg-white/20 transition-all cursor-pointer group" onClick={copyIp} asChild>
               <div className="p-8">
                 <Globe className="w-16 h-16 mx-auto mb-6 text-accent group-hover:scale-110 transition-transform" />
                 <CardTitle className="mb-2">SERVER IP</CardTitle>
                 <p className="text-white/70 text-sm mb-4">Click to copy address</p>
-                <div className="font-mono text-2xl font-black text-accent">{serverIp}</div>
+                <div className="font-mono text-2xl font-black text-white">{serverIp}</div>
               </div>
             </Card>
             
