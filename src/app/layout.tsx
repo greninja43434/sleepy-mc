@@ -6,7 +6,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { ThemeProvider } from '@/components/theme-provider';
 
 export const metadata: Metadata = {
-  title: 'Sleepy MC Nexus | The Ultimate Economy Experience',
+  title: 'Sleepy MC | The Ultimate Economy Experience',
   description: 'Join Sleepy MC, the premier Minecraft Economy Survival server. Trade, grind shards, build custom farms, and climb the leaderboards.',
 };
 

@@ -2,12 +2,27 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Menu, Gamepad2, Trophy, Info, BrainCircuit, Store, Settings, ArrowLeftRight } from "lucide-react";
+import { Menu, Gamepad2, Trophy, Info, BrainCircuit, Store, Settings, ArrowLeftRight, User as UserIcon } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [user, setUser] = useState<any>(null);
+
+  useEffect(() => {
+    const checkUser = () => {
+      const saved = localStorage.getItem("sleepy_user");
+      setUser(saved ? JSON.parse(saved) : null);
+    };
+    checkUser();
+    window.addEventListener("storage", checkUser);
+    const interval = setInterval(checkUser, 1000);
+    return () => {
+      window.removeEventListener("storage", checkUser);
+      clearInterval(interval);
+    };
+  }, []);
 
   const navLinks = [
     { name: "Overview", href: "/", icon: <Gamepad2 className="w-4 h-4" /> },
@@ -39,11 +54,12 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="hidden lg:flex items-center gap-2">
-            <Button variant="outline" className="gap-2" asChild>
-              <a href="https://discord.gg/U6SQPBFNUd" target="_blank">
-                <span className="text-[#5865F2] font-bold">Discord</span>
-              </a>
+          <div className="hidden lg:flex items-center gap-4">
+            <Button variant="ghost" asChild className="gap-2 text-primary font-semibold">
+              <Link href="/login">
+                <UserIcon className="w-4 h-4" />
+                {user ? user.username : "Login"}
+              </Link>
             </Button>
             <Button variant="default" className="gap-2 bg-accent hover:bg-accent/90">
               <Store className="w-4 h-4" />
@@ -71,10 +87,15 @@ export function Navbar() {
                   </Link>
                 ))}
                 <div className="h-px bg-border my-4" />
-                <Button className="w-full justify-start gap-3" variant="outline" asChild>
-                  <a href="https://discord.gg/U6SQPBFNUd" target="_blank">Discord</a>
-                </Button>
-                <Button className="w-full justify-start gap-3 bg-accent hover:bg-accent/90">
+                <Link
+                  href="/login"
+                  onClick={() => setIsOpen(false)}
+                  className="flex items-center gap-3 px-4 py-2 text-lg font-medium text-primary hover:text-primary/80 transition-colors"
+                >
+                  <UserIcon className="w-5 h-5" />
+                  {user ? user.username : "Account Login"}
+                </Link>
+                <Button className="w-full justify-start gap-3 bg-accent hover:bg-accent/90 mt-4">
                   <Store className="w-4 h-4" /> Store
                 </Button>
               </div>
