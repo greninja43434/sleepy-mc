@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useTheme } from "next-themes";
@@ -22,7 +23,7 @@ export default function SettingsPage() {
     <div className="container mx-auto px-4 py-16 max-w-2xl">
       <div className="mb-12">
         <h1 className="text-4xl font-bold text-primary mb-2">Settings</h1>
-        <p className="text-muted-foreground">Customize your viewing experience on the SleepySMP Nexus.</p>
+        <p className="text-muted-foreground">Customize your viewing experience on the Sleepy MC portal.</p>
       </div>
 
       <div className="space-y-6">

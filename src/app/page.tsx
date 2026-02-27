@@ -28,8 +28,8 @@ export default function Home() {
   return (
     <div className="flex flex-col w-full">
       {/* Hero Section */}
-      <section className="relative h-[80vh] flex items-center justify-center overflow-hidden bg-primary">
-        <div className="absolute inset-0 opacity-60">
+      <section className="relative h-[90vh] flex items-center justify-center overflow-hidden bg-primary">
+        <div className="absolute inset-0 opacity-70">
           {heroImage && (
             <Image
               src={heroImage.imageUrl}
@@ -45,10 +45,10 @@ export default function Home() {
           <Badge className="mb-4 bg-accent text-white py-1 px-4 text-sm animate-bounce">
             SERVER IS ONLINE 🟢
           </Badge>
-          <h1 className="text-5xl md:text-7xl font-extrabold text-white mb-6 drop-shadow-lg tracking-tight">
+          <h1 className="text-5xl md:text-7xl font-extrabold text-white mb-6 drop-shadow-2xl tracking-tight">
             WELCOME TO <span className="text-accent">SLEEPY MC</span>
           </h1>
-          <p className="text-xl md:text-2xl text-white/90 mb-10 max-w-2xl mx-auto font-medium drop-shadow-md">
+          <p className="text-xl md:text-2xl text-white/95 mb-10 max-w-2xl mx-auto font-medium drop-shadow-xl">
             The Ultimate Economy Survival Experience. Grind, Trade, and Become the Richest.
           </p>
           
@@ -67,7 +67,7 @@ export default function Home() {
             </Button>
           </div>
           
-          <p className="mt-8 text-white/70 font-medium">
+          <p className="mt-8 text-white/80 font-medium drop-shadow-md">
             Version: <span className="text-white">1.7+</span> | Gamemodes: <span className="text-white">Economy, Survival, Bedwars, Skyblock, Factions</span>
           </p>
         </div>

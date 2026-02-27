@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "hero-bg",
-      "description": "Epic Minecraft server landscape",
-      "imageUrl": "https://images.unsplash.com/photo-1760114333167-7f254ca9f3c4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtaW5lY3JhZnQlMjB3b3JsZHxlbnwwfHx8fDE3NzIxNjQyOTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "minecraft world"
+      "description": "Epic Minecraft axolotl lake landscape",
+      "imageUrl": "https://images.unsplash.com/photo-1712874364529-2d17f6111bb1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtaW5lY3JhZnQlMjBheG9sb3RsfGVufDB8fHx8MTc3MjE3Mjk2NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "minecraft axolotl"
     },
     {
       "id": "economy-card",

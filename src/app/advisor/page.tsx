@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -33,7 +34,7 @@ export default function EconomyAdvisor() {
         </div>
         <h1 className="text-4xl font-bold text-primary mb-4">AI Economy Advisor</h1>
         <p className="text-muted-foreground text-lg">
-          Describe your current resources, items, and goals to get a personalized strategy for dominating the SleepySMP economy.
+          Describe your current resources, items, and goals to get a personalized strategy for dominating the Sleepy MC economy.
         </p>
       </div>
 
