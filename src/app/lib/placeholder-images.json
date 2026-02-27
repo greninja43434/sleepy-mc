@@ -3,9 +3,9 @@
   "placeholderImages": [
     {
       "id": "hero-bg",
-      "description": "Classic Minecraft Epic Landscape",
-      "imageUrl": "https://picsum.photos/seed/minecraft-classic/1920/1080",
-      "imageHint": "minecraft landscape"
+      "description": "Minecraft Axolotl Night Lake Lake",
+      "imageUrl": "https://images.unsplash.com/photo-1707164409540-1ec62e742663?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtaW5lY3JhZnQlMjBheG9sb3RsfGVufDB8fHx8MTc3MjE2NDI5OHww&ixlib=rb-4.1.0&q=80&w=1920",
+      "imageHint": "minecraft axolotl"
     },
     {
       "id": "economy-card",

@@ -5,7 +5,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Copy, Users, Zap, Pickaxe, Coins, Globe, Moon } from "lucide-react";
+import { Copy, Users, Zap, Pickaxe, Coins, Globe } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import Link from "next/link";
@@ -28,8 +28,8 @@ export default function Home() {
   return (
     <div className="flex flex-col w-full">
       {/* Hero Section */}
-      <section className="relative h-[80vh] flex items-center justify-center overflow-hidden bg-black">
-        <div className="absolute inset-0 opacity-60">
+      <section className="relative h-[85vh] flex items-center justify-center overflow-hidden bg-black">
+        <div className="absolute inset-0 opacity-70">
           {heroImage && (
             <Image
               src={heroImage.imageUrl}
@@ -42,13 +42,13 @@ export default function Home() {
           )}
         </div>
         <div className="relative z-10 container mx-auto px-4 text-center">
-          <Badge className="mb-4 bg-primary text-white py-1 px-4 text-sm">
+          <Badge className="mb-6 bg-primary text-white py-1 px-4 text-sm font-bold border-none">
             SERVER IS ONLINE 🟢
           </Badge>
-          <h1 className="text-6xl md:text-9xl font-black text-white mb-6 drop-shadow-2xl tracking-tighter uppercase">
+          <h1 className="text-6xl md:text-9xl font-black text-white mb-6 drop-shadow-[0_5px_5px_rgba(0,0,0,0.8)] tracking-tighter uppercase">
             SLEEPY MC
           </h1>
-          <p className="text-xl md:text-3xl text-white/95 mb-10 max-w-2xl mx-auto font-bold drop-shadow-xl tracking-tight">
+          <p className="text-xl md:text-3xl text-white/95 mb-10 max-w-2xl mx-auto font-bold drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)] tracking-tight">
             The Ultimate Economy Experience.
           </p>
           
@@ -62,7 +62,7 @@ export default function Home() {
                 <Copy className="w-5 h-5" />
               </div>
             </div>
-            <Button variant="outline" size="lg" className="rounded-full text-white border-white hover:bg-white/10 px-8 h-14 text-lg font-bold" asChild>
+            <Button variant="outline" size="lg" className="rounded-full text-white border-white hover:bg-white/10 px-8 h-14 text-lg font-bold backdrop-blur-sm" asChild>
               <a href="https://discord.gg/U6SQPBFNUd" target="_blank">JOIN DISCORD</a>
             </Button>
           </div>
@@ -74,7 +74,7 @@ export default function Home() {
       </section>
 
       {/* Stats/Quick Features */}
-      <section className="bg-secondary py-20 border-y">
+      <section className="bg-secondary/50 py-20 border-y">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <Card className="border-none shadow-lg">
