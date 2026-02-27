@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Epic Minecraft server landscape",
+      "imageUrl": "https://images.unsplash.com/photo-1760114333167-7f254ca9f3c4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtaW5lY3JhZnQlMjB3b3JsZHxlbnwwfHx8fDE3NzIxNjQyOTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "minecraft world"
+    },
+    {
+      "id": "economy-card",
+      "description": "Minecraft gold and emeralds",
+      "imageUrl": "https://images.unsplash.com/photo-1549341415-5fd5b87f3373?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtaW5lY3JhZnQlMjB0cmVhc3VyZXxlbnwwfHx8fDE3NzIxNjQyOTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "minecraft treasure"
+    },
+    {
+      "id": "community-card",
+      "description": "Minecraft players gathering",
+      "imageUrl": "https://images.unsplash.com/photo-1759663175900-5f224551467c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtaW5lY3JhZnQlMjBwbGF5ZXJzfGVufDB8fHx8MTc3MjE2NDI5OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "minecraft players"
+    }
+  ]
 }

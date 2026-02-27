@@ -4,7 +4,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Copy, Users, Zap, Shield, ShoppingCart, Pickaxe, Coins, Globe } from "lucide-react";
+import { Copy, Users, Zap, Pickaxe, Coins, Globe } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
@@ -21,6 +21,7 @@ export default function Home() {
   };
 
   const heroImage = PlaceHolderImages.find(img => img.id === 'hero-bg');
+  const economyImage = PlaceHolderImages.find(i => i.id === 'economy-card');
 
   return (
     <div className="flex flex-col w-full">
@@ -74,7 +75,7 @@ export default function Home() {
       <section className="bg-secondary py-20 border-y">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <Card className="border-none shadow-lg bg-white/80 backdrop-blur">
+            <Card className="border-none shadow-lg bg-white/80 dark:bg-black/80 backdrop-blur">
               <CardHeader className="flex flex-row items-center gap-4">
                 <div className="p-3 bg-primary/10 rounded-xl text-primary">
                   <Coins className="w-8 h-8" />
@@ -83,12 +84,12 @@ export default function Home() {
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground leading-relaxed">
-                  Earn shards by grinding and trading. Build your empire, set up shops, and dominate the market.
+                  Earn balance by grinding and trading. Build your empire, set up shops, and dominate the market.
                 </p>
               </CardContent>
             </Card>
             
-            <Card className="border-none shadow-lg bg-white/80 backdrop-blur">
+            <Card className="border-none shadow-lg bg-white/80 dark:bg-black/80 backdrop-blur">
               <CardHeader className="flex flex-row items-center gap-4">
                 <div className="p-3 bg-accent/10 rounded-xl text-accent">
                   <Pickaxe className="w-8 h-8" />
@@ -102,7 +103,7 @@ export default function Home() {
               </CardContent>
             </Card>
 
-            <Card className="border-none shadow-lg bg-white/80 backdrop-blur">
+            <Card className="border-none shadow-lg bg-white/80 dark:bg-black/80 backdrop-blur">
               <CardHeader className="flex flex-row items-center gap-4">
                 <div className="p-3 bg-primary/10 rounded-xl text-primary">
                   <Zap className="w-8 h-8" />
@@ -131,13 +132,15 @@ export default function Home() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div className="relative aspect-video rounded-3xl overflow-hidden shadow-2xl">
-              <Image 
-                src={PlaceHolderImages.find(i => i.id === 'economy-card')?.imageUrl || ""} 
-                alt="Minecraft Economy"
-                fill
-                className="object-cover"
-                data-ai-hint="minecraft economy"
-              />
+              {economyImage && (
+                <Image 
+                  src={economyImage.imageUrl} 
+                  alt="Minecraft Economy"
+                  fill
+                  className="object-cover"
+                  data-ai-hint="minecraft economy"
+                />
+              )}
             </div>
             <div className="space-y-8">
               <div className="flex gap-6">
@@ -186,7 +189,7 @@ export default function Home() {
             <Card className="bg-white/10 border-white/20 text-white flex-1 hover:bg-white/20 transition-all cursor-pointer" asChild>
               <a href="https://discord.gg/U6SQPBFNUd" target="_blank">
                 <CardHeader>
-                  <Users className="w-12 h-12 mx-auto mb-4 text-[#5865F2]" />
+                  <Users className="w-12 h-12 mx-auto mb-4 text-white" />
                   <CardTitle>Join Discord</CardTitle>
                   <p className="text-white/70 text-sm">Join our 24/7 community hub</p>
                 </CardHeader>
