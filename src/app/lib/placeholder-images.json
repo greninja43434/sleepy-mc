@@ -1,0 +1,22 @@
+{
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Epic Minecraft server landscape",
+      "imageUrl": "https://picsum.photos/seed/sleepy-hero/1920/1080",
+      "imageHint": "minecraft world"
+    },
+    {
+      "id": "economy-card",
+      "description": "Minecraft gold and emeralds",
+      "imageUrl": "https://picsum.photos/seed/economy/600/400",
+      "imageHint": "minecraft treasure"
+    },
+    {
+      "id": "community-card",
+      "description": "Minecraft players gathering",
+      "imageUrl": "https://picsum.photos/seed/community/600/400",
+      "imageHint": "minecraft players"
+    }
+  ]
+}
