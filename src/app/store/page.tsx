@@ -5,19 +5,29 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter }
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Award, Pickaxe, Coins, Cloud, Shield, Bed, ShoppingCart, Zap, Star } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 export default function StorePage() {
+  const { toast } = useToast();
+
+  const handleAddToCart = (itemName: string) => {
+    toast({
+      title: "Added to Cart",
+      description: `${itemName} has been added to your shopping cart.`,
+    });
+  };
+
   const storeCategories = [
     {
       id: "ranks",
       name: "Ranks",
       icon: <Award className="w-4 h-4" />,
       items: [
-        { id: "vip", name: "VIP Rank", price: "$4.99", features: ["Green Name Tag", "/fly in lobbies", "2x Multiplier", "Monthly Lootbox"], highlight: false },
-        { id: "vip-plus", name: "VIP+ Rank", price: "$9.99", features: ["Cyan Name Tag", "All VIP Perks", "/nick (standard)", "3x Multiplier"], highlight: false },
-        { id: "mvp", name: "MVP Rank", price: "$19.99", features: ["Blue Name Tag", "All VIP+ Perks", "Custom Join Message", "4x Multiplier"], highlight: true },
-        { id: "mvp-plus", name: "MVP+ Rank", price: "$29.99", features: ["Gold Name Tag", "All MVP Perks", "Map Selection", "5x Multiplier"], highlight: false },
-        { id: "sleepy-king", name: "SLEEPY KING", price: "$49.99", features: ["Dark Blue Tag", "ALL PERKS", "Infinite Multiplier", "Godly Lootbox"], highlight: true },
+        { id: "vip", name: "VIP Rank", price: "$3.99", features: ["Green Name Tag", "/fly in lobbies", "1.5x Multiplier"], highlight: false },
+        { id: "epic", name: "Epic Rank", price: "$8.99", features: ["Cyan Name Tag", "All VIP Perks", "2x Multiplier", "Weekly Crate Key"], highlight: true },
+        { id: "legend", name: "Legend Rank", price: "$14.99", features: ["Blue Name Tag", "All Epic Perks", "3x Multiplier", "Monthly Lootbox"], highlight: false },
+        { id: "sleeper", name: "Sleeper Rank", price: "$20.00", features: ["Gold Name Tag", "All Legend Perks", "5x Multiplier", "Custom Join Message"], highlight: false },
+        { id: "sleeper-plus", name: "Sleeper+ Subscription", price: "$4.00/mo", features: ["Dark Blue Tag", "Daily Rewards", "Infinite Multiplier", "Priority Queue"], highlight: true },
       ]
     },
     {
@@ -25,9 +35,9 @@ export default function StorePage() {
       name: "Survival",
       icon: <Pickaxe className="w-4 h-4" />,
       items: [
-        { id: "keys-10", name: "10x Legendary Keys", price: "$9.99", features: ["Guaranteed Rare Loot", "Tradable in-game", "Server Announcement"], highlight: false },
-        { id: "claim-blocks", name: "10,000 Claim Blocks", price: "$4.99", features: ["Protect your builds", "Expand your territory", "Anti-Grief"], highlight: false },
-        { id: "builder-kit", name: "Master Builder Kit", price: "$14.99", features: ["Infinite Basic Blocks", "WorldEdit (limited)", "Creative Access"], highlight: true },
+        { id: "elytra", name: "Elytra", price: "$7.00", features: ["Fastest travel", "Unbreaking III", "Mending included"], highlight: false },
+        { id: "netherite-ingot", name: "Netherite Ingot", price: "$12.00", features: ["Upgrade your gear", "Fire resistant", "Maximum durability"], highlight: false },
+        { id: "mystery-box", name: "Mystery Box", price: "$20.00", features: ["Random Rare Loot", "Tradable in-game", "Exclusive Cosmetics"], highlight: true },
       ]
     },
     {
@@ -35,9 +45,11 @@ export default function StorePage() {
       name: "Economy",
       icon: <Coins className="w-4 h-4" />,
       items: [
-        { id: "shards-100k", name: "100,000 SHARDS", price: "$4.99", features: ["Instant Balance", "Buy in-game spawners", "Dominate the market"], highlight: false },
-        { id: "shards-500k", name: "500,000 SHARDS", price: "$19.99", features: ["Major wealth boost", "Skip the grind", "Top player status"], highlight: true },
-        { id: "booster-2x", name: "2x Global Booster", price: "$2.99", features: ["1 Hour duration", "Earn double everything", "Share with friends"], highlight: false },
+        { id: "crate-common", name: "Common Crate Key", price: "$2.00", features: ["Basic supplies", "Easy starting gear", "Small shard boost"], highlight: false },
+        { id: "crate-gold", name: "Gold Crate Key", price: "$4.00", features: ["Advanced resources", "Golden tools", "Medium shard boost"], highlight: false },
+        { id: "crate-amethyst", name: "Amethyst Crate Key", price: "$8.00", features: ["Rare materials", "Enchanted books", "Large shard boost"], highlight: false },
+        { id: "crate-crimson", name: "Crimson Crate Key", price: "$12.99", features: ["Epic weapons", "Netherite scraps", "Huge shard boost"], highlight: false },
+        { id: "crate-prime", name: "Prime Crate Key", price: "$16.99", features: ["Legendary Loot", "Custom Spawners", "Max Shard Boost"], highlight: true },
       ]
     },
     {
@@ -45,9 +57,9 @@ export default function StorePage() {
       name: "Skyblock",
       icon: <Cloud className="w-4 h-4" />,
       items: [
-        { id: "island-fly", name: "Island Fly Bypass", price: "$14.99", features: ["Fly on your island", "Build faster", "Permanent access"], highlight: false },
-        { id: "minion-slot", name: "Minion Expansion", price: "$7.99", features: ["+1 Max Minion Slot", "Automate resources", "Permanent"], highlight: true },
-        { id: "cobble-gen", name: "Custom Cobble Gen", price: "$9.99", features: ["Ore generation boost", "Better drops", "Island upgrade"], highlight: false },
+        { id: "island-fly", name: "Island Fly Bypass", price: "$14.99", features: ["Fly on your island", "Permanent access"], highlight: false },
+        { id: "minion-slot", name: "Minion Expansion", price: "$7.99", features: ["+1 Max Minion Slot", "Permanent"], highlight: true },
+        { id: "cobble-gen", name: "Custom Cobble Gen", price: "$9.99", features: ["Ore generation boost", "Better drops"], highlight: false },
       ]
     },
     {
@@ -55,9 +67,9 @@ export default function StorePage() {
       name: "Faction",
       icon: <Shield className="w-4 h-4" />,
       items: [
-        { id: "power-boost", name: "Power Boost (Perm)", price: "$19.99", features: ["Permanent Power limit +20", "Build bigger bases", "Unraidable"], highlight: true },
-        { id: "faction-shield", name: "Faction Shield (24h)", price: "5.99", features: ["Immune to TNT", "Cooldown for raiding", "Protect your base"], highlight: false },
-        { id: "base-kit", name: "Obsidian Base Kit", price: "$12.99", features: ["512x Obsidian", "Base building blocks", "Anti-explosion"], highlight: false },
+        { id: "power-boost", name: "Power Boost (Perm)", price: "$19.99", features: ["Permanent Power limit +20", "Unraidable"], highlight: true },
+        { id: "faction-shield", name: "Faction Shield (24h)", price: "$5.99", features: ["Immune to TNT", "Protect base"], highlight: false },
+        { id: "base-kit", name: "Obsidian Base Kit", price: "$12.99", features: ["512x Obsidian", "Anti-explosion"], highlight: false },
       ]
     },
     {
@@ -65,9 +77,9 @@ export default function StorePage() {
       name: "Bedwars",
       icon: <Bed className="w-4 h-4" />,
       items: [
-        { id: "lightning-kill", name: "Lightning Kill Effect", price: "$4.99", features: ["Strike foes down", "Custom animation", "Global sound"], highlight: false },
-        { id: "dragon-bed", name: "Dragon Bed Skin", price: "$9.99", features: ["Epic dragon statue", "Show off your base", "Animated skin"], highlight: true },
-        { id: "victory-dance", name: "Victory Dance: Fire", price: "$7.99", features: ["Firework finale", "Custom celebration", "All modes"], highlight: false },
+        { id: "lightning-kill", name: "Lightning Kill Effect", price: "$4.99", features: ["Strike foes down", "Custom animation"], highlight: false },
+        { id: "dragon-bed", name: "Dragon Bed Skin", price: "$9.99", features: ["Epic dragon statue", "Animated skin"], highlight: true },
+        { id: "victory-dance", name: "Victory Dance: Fire", price: "$7.99", features: ["Firework finale", "All modes"], highlight: false },
       ]
     }
   ];
@@ -125,7 +137,10 @@ export default function StorePage() {
                     </ul>
                   </CardContent>
                   <CardFooter>
-                    <Button className={`w-full h-11 text-lg font-bold gap-2 ${item.highlight ? 'bg-accent hover:bg-accent/90' : 'bg-primary hover:bg-primary/90'}`}>
+                    <Button 
+                      onClick={() => handleAddToCart(item.name)}
+                      className={`w-full h-11 text-lg font-bold gap-2 ${item.highlight ? 'bg-accent hover:bg-accent/90' : 'bg-primary hover:bg-primary/90'}`}
+                    >
                       <ShoppingCart className="w-5 h-5" />
                       Add to Cart
                     </Button>
