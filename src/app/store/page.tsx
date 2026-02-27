@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -6,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter }
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetFooter } from "@/components/ui/sheet";
-import { Award, Pickaxe, Coins, Cloud, Shield, Bed, ShoppingCart, Zap, Star, Trash2, ExternalLink } from "lucide-react";
+import { Award, Pickaxe, Coins, Cloud, Shield, Bed, ShoppingCart, Zap, Star, Trash2, ExternalLink, CreditCard } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Separator } from "@/components/ui/separator";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -142,11 +143,11 @@ export default function StorePage() {
         className="fixed right-0 top-0 bottom-0 w-8 z-40 group cursor-pointer"
         onMouseEnter={() => setIsCartOpen(true)}
       >
-        <div className="absolute right-0 top-1/2 -translate-y-1/2 bg-primary text-primary-foreground p-3 rounded-l-2xl shadow-2xl transition-transform group-hover:-translate-x-2">
+        <div className="absolute right-0 top-1/2 -translate-y-1/2 bg-primary text-primary-foreground p-3 rounded-l-2xl shadow-2xl transition-transform group-hover:-translate-x-2 border-l-2 border-accent">
           <div className="relative">
             <ShoppingCart className="w-6 h-6" />
             {cart.length > 0 && (
-              <Badge className="absolute -top-2 -right-2 bg-accent text-white h-5 w-5 flex items-center justify-center p-0 text-[10px]">
+              <Badge className="absolute -top-3 -right-3 bg-accent text-white h-5 w-5 flex items-center justify-center p-0 text-[10px] font-bold ring-2 ring-primary">
                 {cart.length}
               </Badge>
             )}
@@ -155,20 +156,20 @@ export default function StorePage() {
       </div>
 
       <div className="text-center mb-12">
-        <div className="inline-block p-3 bg-accent/10 rounded-full text-accent mb-6">
-          <ShoppingCart className="w-10 h-10" />
+        <div className="inline-block p-4 bg-accent/10 rounded-full text-accent mb-6">
+          <ShoppingCart className="w-12 h-12" />
         </div>
-        <h1 className="text-4xl md:text-5xl font-bold text-primary mb-4">Sleepy MC Store</h1>
-        <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-          Support the server and unlock exclusive perks, ranks, and in-game boosts. 
+        <h1 className="text-4xl md:text-5xl font-bold text-primary mb-4 tracking-tight">Sleepy MC Store</h1>
+        <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed">
+          Unlock exclusive ranks, survival perks, and crate keys. All purchases directly support the Sleepy MC community!
         </p>
       </div>
 
       <Tabs defaultValue="ranks" className="w-full">
-        <TabsList className="grid w-full grid-cols-2 md:grid-cols-6 mb-12 h-auto p-1 gap-1">
+        <TabsList className="grid w-full grid-cols-2 md:grid-cols-6 mb-12 h-auto p-1 gap-1 bg-secondary/50 border">
           {storeCategories.map((cat) => (
-            <TabsTrigger key={cat.id} value={cat.id} className="py-4 flex flex-col gap-2">
-              {cat.icon}
+            <TabsTrigger key={cat.id} value={cat.id} className="py-4 flex flex-col gap-2 data-[state=active]:bg-primary data-[state=active]:text-white">
+              <span className="shrink-0">{cat.icon}</span>
               <span className="text-xs font-bold uppercase tracking-wider">{cat.name}</span>
             </TabsTrigger>
           ))}
@@ -178,10 +179,10 @@ export default function StorePage() {
           <TabsContent key={category.id} value={category.id}>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {category.items.map((item) => (
-                <Card key={item.id} className={`relative flex flex-col group transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 ${item.highlight ? 'border-accent shadow-accent/10 bg-accent/[0.02]' : ''}`}>
+                <Card key={item.id} className={`relative flex flex-col group transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 ${item.highlight ? 'border-accent shadow-accent/10 bg-accent/[0.02]' : 'border-primary/10'}`}>
                   {item.highlight && (
                     <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-10">
-                      <Badge className="bg-accent text-white px-4 py-1 gap-1">
+                      <Badge className="bg-accent text-white px-4 py-1 gap-1 font-bold">
                         <Star className="w-3 h-3 fill-white" /> POPULAR
                       </Badge>
                     </div>
@@ -189,9 +190,9 @@ export default function StorePage() {
                   <CardHeader>
                     <CardTitle className="flex justify-between items-center text-xl">
                       {item.name}
-                      <span className="text-accent font-bold">{item.price}</span>
+                      <span className="text-accent font-extrabold">{item.price}</span>
                     </CardTitle>
-                    <CardDescription>Official Sleepy MC {category.name} Perk</CardDescription>
+                    <CardDescription className="text-sm">Official Sleepy MC {category.name} Perk</CardDescription>
                   </CardHeader>
                   <CardContent className="flex-1">
                     <ul className="space-y-3">
@@ -206,7 +207,7 @@ export default function StorePage() {
                   <CardFooter>
                     <Button 
                       onClick={() => handleAddToCart(item)}
-                      className={`w-full h-11 text-lg font-bold gap-2 ${item.highlight ? 'bg-accent hover:bg-accent/90' : 'bg-primary hover:bg-primary/90'}`}
+                      className={`w-full h-12 text-lg font-bold gap-2 transition-transform active:scale-95 ${item.highlight ? 'bg-accent hover:bg-accent/90' : 'bg-primary hover:bg-primary/90'}`}
                     >
                       <ShoppingCart className="w-5 h-5" />
                       Add to Cart
@@ -221,37 +222,39 @@ export default function StorePage() {
 
       {/* Cart Drawer (Sheet) */}
       <Sheet open={isCartOpen} onOpenChange={setIsCartOpen}>
-        <SheetContent className="w-full sm:max-w-md flex flex-col">
+        <SheetContent className="w-full sm:max-w-md flex flex-col border-l-4 border-l-primary shadow-2xl">
           <SheetHeader className="pb-6 border-b">
-            <SheetTitle className="flex items-center gap-2">
-              <ShoppingCart className="w-6 h-6 text-primary" />
-              Your Shopping Cart
+            <SheetTitle className="flex items-center gap-3 text-2xl text-primary font-bold">
+              <ShoppingCart className="w-7 h-7" />
+              Your Cart
             </SheetTitle>
           </SheetHeader>
 
-          <div className="flex-1 overflow-hidden mt-4">
+          <div className="flex-1 overflow-hidden mt-6">
             {cart.length === 0 ? (
-              <div className="h-full flex flex-col items-center justify-center text-muted-foreground opacity-50 space-y-4">
-                <ShoppingCart className="w-16 h-16" />
-                <p className="text-xl font-medium">Your cart is empty</p>
-                <p className="text-sm">Start adding items from the store!</p>
+              <div className="h-full flex flex-col items-center justify-center text-muted-foreground opacity-40 space-y-6">
+                <ShoppingCart className="w-24 h-24 stroke-1" />
+                <div className="text-center">
+                  <p className="text-2xl font-bold">Your cart is empty</p>
+                  <p className="text-sm">Explore the store and add some perks!</p>
+                </div>
               </div>
             ) : (
               <ScrollArea className="h-full pr-4">
                 <div className="space-y-6">
                   {cart.map((item) => (
-                    <div key={item.cartId} className="flex justify-between items-start group">
+                    <div key={item.cartId} className="flex justify-between items-center group p-4 bg-secondary/30 rounded-xl border border-transparent hover:border-primary/20 transition-all">
                       <div className="space-y-1">
-                        <h4 className="font-bold text-primary">{item.name}</h4>
-                        <p className="text-sm text-muted-foreground">{item.price}</p>
+                        <h4 className="font-bold text-primary text-lg">{item.name}</h4>
+                        <p className="text-sm font-semibold text-accent">{item.price}</p>
                       </div>
                       <Button 
                         variant="ghost" 
                         size="icon" 
-                        className="text-muted-foreground hover:text-destructive opacity-0 group-hover:opacity-100 transition-opacity"
+                        className="text-muted-foreground hover:text-destructive transition-colors"
                         onClick={() => removeFromCart(item.cartId)}
                       >
-                        <Trash2 className="w-4 h-4" />
+                        <Trash2 className="w-5 h-5" />
                       </Button>
                     </div>
                   ))}
@@ -260,30 +263,34 @@ export default function StorePage() {
             )}
           </div>
 
-          <div className="pt-6 border-t space-y-4">
-            <div className="flex justify-between items-center text-lg font-bold">
-              <span>Total Amount:</span>
+          <div className="pt-8 border-t space-y-6">
+            <div className="flex justify-between items-center text-2xl font-black px-2">
+              <span>Total:</span>
               <span className="text-accent">${calculateTotal()}</span>
             </div>
             
-            <p className="text-xs text-muted-foreground italic text-center">
-              Please include your Minecraft Username in the CashApp note.
-            </p>
+            <div className="p-4 bg-amber-50 dark:bg-amber-950/20 rounded-xl border border-amber-200 dark:border-amber-800 flex gap-3">
+              <Zap className="w-5 h-5 text-amber-600 shrink-0 mt-1" />
+              <div className="text-xs text-amber-800 dark:text-amber-200 leading-relaxed italic">
+                <strong>Important:</strong> Please include your <strong>Minecraft Username</strong> in the CashApp "For" or "Note" section so we can deliver your items instantly!
+              </div>
+            </div>
 
             <Button 
-              className="w-full h-14 text-xl font-bold bg-accent hover:bg-accent/90 gap-2"
+              className="w-full h-16 text-2xl font-black bg-accent hover:bg-accent/90 shadow-xl shadow-accent/20 gap-3 group"
               disabled={cart.length === 0}
               asChild
             >
               <a href="https://cash.app/$RohithMenikonda" target="_blank">
-                Checkout with CashApp
-                <ExternalLink className="w-5 h-5" />
+                <CreditCard className="w-6 h-6 group-hover:scale-110 transition-transform" />
+                Checkout via CashApp
+                <ExternalLink className="w-5 h-5 opacity-50" />
               </a>
             </Button>
             
             <Button 
               variant="outline" 
-              className="w-full"
+              className="w-full h-12 text-muted-foreground border-dashed"
               onClick={() => setIsCartOpen(false)}
             >
               Continue Shopping
@@ -292,11 +299,13 @@ export default function StorePage() {
         </SheetContent>
       </Sheet>
 
-      <div className="mt-24 p-8 bg-secondary/30 rounded-3xl border border-dashed border-primary/20 text-center">
-        <h3 className="text-2xl font-bold text-primary mb-2">Need a custom package?</h3>
-        <p className="text-muted-foreground mb-6">Join our Discord and contact our staff team for bulk orders or custom rank inquiries.</p>
-        <Button variant="outline" className="border-primary text-primary hover:bg-primary/10 px-8 h-12" asChild>
-          <a href="https://discord.gg/U6SQPBFNUd" target="_blank">Open Discord Ticket</a>
+      <div className="mt-24 p-10 bg-secondary/30 rounded-[2.5rem] border border-dashed border-primary/30 text-center shadow-inner">
+        <h3 className="text-3xl font-bold text-primary mb-3 italic">Need a Custom Package?</h3>
+        <p className="text-muted-foreground mb-8 max-w-xl mx-auto">
+          Looking for bulk orders or specialized items not listed here? Our staff team is ready to help you create a custom bundle.
+        </p>
+        <Button variant="default" className="bg-primary hover:bg-primary/90 px-10 h-14 text-lg font-bold rounded-full" asChild>
+          <a href="https://discord.gg/U6SQPBFNUd" target="_blank">Open a Discord Ticket</a>
         </Button>
       </div>
     </div>
