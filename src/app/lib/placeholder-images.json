@@ -3,9 +3,9 @@
   "placeholderImages": [
     {
       "id": "hero-bg",
-      "description": "Epic Minecraft axolotl lake landscape",
-      "imageUrl": "https://picsum.photos/seed/sleepy-axolotl/1920/1080",
-      "imageHint": "minecraft axolotl"
+      "description": "Classic Minecraft Epic Landscape",
+      "imageUrl": "https://picsum.photos/seed/minecraft-classic/1920/1080",
+      "imageHint": "minecraft landscape"
     },
     {
       "id": "economy-card",

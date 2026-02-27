@@ -29,7 +29,7 @@ export default function Home() {
     <div className="flex flex-col w-full">
       {/* Hero Section */}
       <section className="relative h-[90vh] flex items-center justify-center overflow-hidden bg-black">
-        <div className="absolute inset-0 opacity-80">
+        <div className="absolute inset-0 opacity-70">
           {heroImage && (
             <Image
               src={heroImage.imageUrl}
@@ -69,7 +69,7 @@ export default function Home() {
           </div>
           
           <p className="mt-12 text-white/80 font-black drop-shadow-md flex items-center justify-center gap-3">
-            <Moon className="w-5 h-5 text-accent" /> VERSION 1.7+ | ALL GAMEMODES INCLUDED
+            <Moon className="w-5 h-5 text-accent" /> VERSION 1.12+ | ALL GAMEMODES INCLUDED
           </p>
         </div>
       </section>
