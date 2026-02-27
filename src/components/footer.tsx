@@ -5,7 +5,7 @@ export function Footer() {
     <footer className="w-full border-t bg-secondary/50 py-12">
       <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
         <div>
-          <h3 className="font-bold text-lg mb-4 text-primary">SleepySMP Nexus</h3>
+          <h3 className="font-bold text-lg mb-4 text-primary">Sleepy MC Nexus</h3>
           <p className="text-muted-foreground text-sm leading-relaxed">
             The ultimate Minecraft economy experience. Join a growing community, trade with others, and become the richest player on the server.
           </p>
@@ -34,7 +34,7 @@ export function Footer() {
         </div>
       </div>
       <div className="container mx-auto px-4 mt-12 pt-8 border-t text-center text-xs text-muted-foreground">
-        &copy; {new Date().getFullYear()} SleepySMP Nexus. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
+        &copy; {new Date().getFullYear()} Sleepy MC Nexus. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
       </div>
     </footer>
   );

@@ -6,8 +6,8 @@ import { Toaster } from '@/components/ui/toaster';
 import { ThemeProvider } from '@/components/theme-provider';
 
 export const metadata: Metadata = {
-  title: 'SleepySMP Nexus | The Ultimate Economy Experience',
-  description: 'Join SleepySMP, the premier Minecraft Economy Survival server. Trade, grind shards, build custom farms, and climb the leaderboards.',
+  title: 'Sleepy MC Nexus | The Ultimate Economy Experience',
+  description: 'Join Sleepy MC, the premier Minecraft Economy Survival server. Trade, grind shards, build custom farms, and climb the leaderboards.',
 };
 
 export default function RootLayout({

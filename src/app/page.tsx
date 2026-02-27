@@ -10,7 +10,7 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export default function Home() {
   const { toast } = useToast();
-  const serverIp = "sleepysmp.zyvior.com";
+  const serverIp = "sleepymc.zyvior.com";
 
   const copyIp = () => {
     navigator.clipboard.writeText(serverIp);
@@ -44,7 +44,7 @@ export default function Home() {
             SERVER IS ONLINE 🟢
           </Badge>
           <h1 className="text-5xl md:text-7xl font-extrabold text-white mb-6 drop-shadow-lg tracking-tight">
-            WELCOME TO <span className="text-accent">SLEEPYSMP</span>
+            WELCOME TO <span className="text-accent">SLEEPY MC</span>
           </h1>
           <p className="text-xl md:text-2xl text-white/90 mb-10 max-w-2xl mx-auto font-medium drop-shadow-md">
             The Ultimate Economy Survival Experience. Grind, Trade, and Become the Richest.
@@ -124,15 +124,15 @@ export default function Home() {
       <section className="py-24">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-primary mb-4">Why Play on SleepySMP?</h2>
+            <h2 className="text-4xl font-bold text-primary mb-4">Why Play on Sleepy MC?</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
               We offer a unique survival experience with deep economic mechanics and a friendly community.
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div className="relative aspect-video rounded-3xl overflow-hidden shadow-2xl">
-              {economyImage && (
+            <div className="relative aspect-video rounded-3xl overflow-hidden shadow-2xl bg-muted">
+              {economyImage ? (
                 <Image 
                   src={economyImage.imageUrl} 
                   alt="Minecraft Economy"
@@ -140,6 +140,10 @@ export default function Home() {
                   className="object-cover"
                   data-ai-hint="minecraft economy"
                 />
+              ) : (
+                <div className="flex items-center justify-center h-full text-muted-foreground italic">
+                  Image Loading...
+                </div>
               )}
             </div>
             <div className="space-y-8">
@@ -175,7 +179,7 @@ export default function Home() {
       {/* Join Section */}
       <section className="bg-primary text-white py-24">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-4xl font-bold mb-8 italic">DON’T SLEEP ON SLEEPYSMP — GET RICH OR STAY BROKE 💸</h2>
+          <h2 className="text-4xl font-bold mb-8 italic">DON’T SLEEP ON SLEEPY MC — GET RICH OR STAY BROKE 💸</h2>
           <div className="flex flex-col md:flex-row items-center justify-center gap-8 max-w-4xl mx-auto">
             <Card className="bg-white/10 border-white/20 text-white flex-1 hover:bg-white/20 transition-all cursor-pointer" onClick={copyIp}>
               <CardHeader>
