@@ -1,0 +1,94 @@
+/**
+ * SLEEPYSMP NEXUS - FIRESTORE SECURITY RULES
+ * 
+ * Core Philosophy:
+ * This ruleset implements a robust security model for the SleepySMP Nexus community. 
+ * It prioritizes strict user-ownership for private profile data while enabling a 
+ * public marketplace for the Trading Center. 
+ *
+ * Data Structure:
+ * 1. /playerProfiles/{userId}: Private, user-centric documents identified by the 
+ *    Firebase Auth UID. This ensures a 1:1 mapping between identity and data.
+ * 2. /tradingPosts/{tradingPostId}: A flat, top-level collection containing all 
+ *    active trade offers.
+ *
+ * Key Security Decisions:
+ * - Ownership Denormalization: All trading posts include an 'authorId' field. 
+ *   This allows the security rules to verify write permissions instantly without 
+ *   costly 'get()' lookups to the profile collection.
+ * - Path-Based Authorization: Player profiles are secured by matching the 
+ *   document ID directly against the 'request.auth.uid'.
+ * - Public Discovery: Trading posts are publicly listable to allow all players 
+ *   to browse trades, but modifications are strictly limited to the original author.
+ * - Structural Segregation: Private player data is kept in a separate root 
+ *   collection from public community content to prevent accidental data leaks.
+ */
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // --- Helper Functions ---
+
+    /** Checks if the request is from an authenticated user. */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /** Checks if the authenticated user's UID matches the provided userId. */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /** 
+     * Checks if the user owns the existing resource. 
+     * Used for update and delete operations to ensure the document exists and is owned.
+     */
+    function isExistingOwner(ownerId) {
+      return resource != null && isSignedIn() && request.auth.uid == ownerId;
+    }
+
+    // --- Collection Rules ---
+
+    /**
+     * @description Rules for player-specific profile data. Access is restricted to the account owner.
+     * @path /playerProfiles/{userId}
+     * @allow (get) If the authenticated user's UID is 'abc' and the requested document ID is 'abc'.
+     * @deny (list) If a user attempts to list all player profiles (restricted to individual owner).
+     * @principle Restricts access to a user's own data tree and validates path consistency.
+     */
+    match /playerProfiles/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      
+      // On create, ensure the user is writing to their own ID and the internal ID matches the path.
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      
+      // On update, ensure ownership, existence, and that the ID field remains immutable.
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+      
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Rules for the Trading Center. Publicly readable; writes restricted to the author.
+     * @path /tradingPosts/{tradingPostId}
+     * @allow (create) If authenticated user 'abc' sets 'authorId' to 'abc'.
+     * @deny (update) If user 'def' attempts to modify a post where 'authorId' is 'abc'.
+     * @principle Enforces document ownership for writes while allowing public listability.
+     */
+    match /tradingPosts/{tradingPostId} {
+      // Trading posts are public for all users (including anonymous/unauthenticated if necessary).
+      allow get, list: if true;
+      
+      // Validate that the creator is the person logged in.
+      allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
+      
+      // Validate ownership against the existing document's authorId and ensure authorId cannot be changed.
+      allow update: if isExistingOwner(resource.data.authorId) && request.resource.data.authorId == resource.data.authorId;
+      
+      allow delete: if isExistingOwner(resource.data.authorId);
+    }
+
+  }
+}

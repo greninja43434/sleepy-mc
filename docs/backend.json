@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "PlayerProfile",
+      "type": "object",
+      "description": "Represents a player's profile on the SleepySMP Nexus website, storing personalized information and linking to their in-game identity. This entity assumes an external authentication system for login.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the PlayerProfile entity."
+        },
+        "inGameName": {
+          "type": "string",
+          "description": "The player's in-game Minecraft username."
+        },
+        "discordUserId": {
+          "type": "string",
+          "description": "The player's unique identifier from Discord, used for linking accounts and community features. (Relationship: PlayerProfile 1:1 External Discord User)"
+        },
+        "registeredDate": {
+          "type": "string",
+          "description": "Timestamp when the player's profile was first created on the SleepySMP Nexus website.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "inGameName",
+        "registeredDate"
+      ]
+    },
+    "TradingPost": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "TradingPost",
+      "type": "object",
+      "description": "Represents a player-created post in the Trading Center, detailing items offered and items requested for trade.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the TradingPost entity."
+        },
+        "authorId": {
+          "type": "string",
+          "description": "Reference to the PlayerProfile who created this trading post. (Relationship: PlayerProfile 1:N TradingPost)"
+        },
+        "title": {
+          "type": "string",
+          "description": "The concise heading or summary for the trading post, e.g., 'Selling Diamonds for Gold'."
+        },
+        "offeringDescription": {
+          "type": "string",
+          "description": "A detailed description of the item(s) or service(s) the player is offering for trade."
+        },
+        "requestingDescription": {
+          "type": "string",
+          "description": "A detailed description of the item(s) or service(s) the player is requesting in exchange."
+        },
+        "postedDate": {
+          "type": "string",
+          "description": "Timestamp when the trading post was created and made visible.",
+          "format": "date-time"
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "A boolean indicating whether the trading post is currently active and displayed in the Trading Center."
+        }
+      },
+      "required": [
+        "id",
+        "authorId",
+        "title",
+        "offeringDescription",
+        "requestingDescription",
+        "postedDate",
+        "isActive"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/playerProfiles/{userId}",
+        "definition": {
+          "entityName": "PlayerProfile",
+          "schema": {
+            "$ref": "#/backend/entities/PlayerProfile"
+          },
+          "description": "Stores individual player profile information, accessible only by the owning user. The document ID (`userId`) is directly derived from `request.auth.uid`.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique ID of the player, corresponding to `request.auth.uid`."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/tradingPosts/{tradingPostId}",
+        "definition": {
+          "entityName": "TradingPost",
+          "schema": {
+            "$ref": "#/backend/entities/TradingPost"
+          },
+          "description": "A publicly viewable collection of trading posts for players. Includes denormalized 'authorId' for authorization independence, allowing any user to read (QAPs for list) but only the 'authorId' to manage their own posts.",
+          "params": [
+            {
+              "name": "tradingPostId",
+              "description": "The unique ID of the trading post."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The recommended Firestore structure is designed to be secure, scalable, and highly debuggable, specifically addressing Authorization Independence and Query Accessibility Patterns (QAPs) as core principles. For `PlayerProfile` entities, a path-based ownership model is used: `/playerProfiles/{userId}`. Each document in this collection is uniquely identified by the user's `uid` (from `request.auth.uid`), ensuring that users can only access their own profiles. This structure inherently provides Authorization Independence as the `userId` in the path directly verifies ownership without needing to fetch data from other documents.\n\nFor `TradingPost` entities, a top-level collection `/tradingPosts/{tradingPostId}` is chosen. This design explicitly supports the 'Trading Center' feature where all players need to be able to browse available trade offers (QAPs: `list` operations). To maintain Authorization Independence for write operations, each `TradingPost` document includes a denormalized `authorId` field. This means that security rules can verify `request.auth.uid == resource.data.authorId` directly on the `TradingPost` document itself, eliminating the need for `get()` calls to the parent `PlayerProfile` document to determine ownership. This ensures atomic operations, simplifies rule logic, and enhances debuggability. The `isActive` field in `TradingPost` further provides explicit state management, rather than relying on inferred states.\n\nThis segregation of `PlayerProfile` (private, user-specific) and `TradingPost` (publicly readable, author-managed) into distinct collections with appropriate denormalization for authorization context ensures that each collection has a homogeneous security posture, simplifying rule sets and making them robust."
+  }
+}
