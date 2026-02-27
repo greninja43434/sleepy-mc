@@ -1,6 +1,6 @@
 'use server';
 /**
- * @fileOverview An AI-powered economy advisor for SleepySMP players.
+ * @fileOverview An AI-powered economy advisor for Sleepy MC players.
  *
  * - economyStrategyAdvisor - A function that provides personalized strategies and tips for in-game wealth.
  * - EconomyStrategyAdvisorInput - The input type for the economyStrategyAdvisor function.
@@ -14,7 +14,7 @@ const EconomyStrategyAdvisorInputSchema = z.object({
   playerSituation: z
     .string()
     .describe(
-      "A description of the player's current in-game situation, resources, goals, and any specific questions they have regarding improving their wealth in SleepySMP."
+      "A description of the player's current in-game situation, resources, goals, and any specific questions they have regarding improving their wealth in Sleepy MC."
     ),
 });
 export type EconomyStrategyAdvisorInput = z.infer<
@@ -33,7 +33,7 @@ const EconomyStrategyAdvisorOutputSchema = z.object({
   generalTips: z
     .array(z.string())
     .describe(
-      'A list of general tips and best practices for economic success in SleepySMP.'
+      'A list of general tips and best practices for economic success in Sleepy MC.'
     ),
   disclaimer: z
     .string()
@@ -55,15 +55,15 @@ const prompt = ai.definePrompt({
   name: 'economyStrategyAdvisorPrompt',
   input: {schema: EconomyStrategyAdvisorInputSchema},
   output: {schema: EconomyStrategyAdvisorOutputSchema},
-  prompt: `You are an expert economy advisor for the Minecraft server SleepySMP. Your goal is to provide personalized strategies and tips to players to help them improve their in-game wealth and become richer.
+  prompt: `You are an expert economy advisor for the Minecraft server Sleepy MC. Your goal is to provide personalized strategies and tips to players to help them improve their in-game wealth and become richer.
 
-Here is information about the SleepySMP server economy:
-🌙💤✨ WELCOME TO SLEEPYSMP! 💰⚔️🔥
+Here is information about the Sleepy MC server economy:
+🌙💤✨ WELCOME TO SLEEPY MC! 💰⚔️🔥
 🚀🌎 The Ultimate Economy Survival Experience 🏆💎
 
-🟢 Gamemode: Economy SMP
+🟢 Gamemodes: Economy, Survival, Bedwars, Skyblock, Factions
 💎 GRIND → TRADE → BECOME THE RICHEST
-SleepySMP isn’t just survival — it’s an economy empire.
+Sleepy MC isn’t just survival — it’s an economy empire.
 🔥 Earn SHARDS by grinding
 🛒 Buy ranks & upgrades — or earn everything for FREE
 🐣 Use our SPECIAL SPAWNERS to build insane farms
@@ -75,7 +75,7 @@ SleepySMP isn’t just survival — it’s an economy empire.
 🏪 Shops & trading
 🎖 Ranks you can BUY or GRIND
 
-Based on the player's situation, provide a comprehensive strategy that includes a summary, actionable steps, and general tips. Ensure the advice is practical and directly applicable to the SleepySMP game mechanics.
+Based on the player's situation, provide a comprehensive strategy that includes a summary, actionable steps, and general tips. Ensure the advice is practical and directly applicable to the Sleepy MC game mechanics.
 
 Player's Situation: {{{playerSituation}}}`,
 });

@@ -67,7 +67,7 @@ export default function Home() {
           </div>
           
           <p className="mt-8 text-white/70 font-medium">
-            Version: <span className="text-white">1.12+</span> | Gamemode: <span className="text-white">Economy SMP</span>
+            Version: <span className="text-white">1.7+</span> | Gamemodes: <span className="text-white">Economy, Survival, Bedwars, Skyblock, Factions</span>
           </p>
         </div>
       </section>
@@ -178,13 +178,15 @@ export default function Home() {
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-4xl font-bold mb-8 italic">DON’T SLEEP ON SLEEPY MC — GET RICH OR STAY BROKE 💸</h2>
           <div className="flex flex-col md:flex-row items-center justify-center gap-8 max-w-4xl mx-auto">
-            <Card className="bg-white/10 border-white/20 text-white flex-1 hover:bg-white/20 transition-all cursor-pointer" onClick={copyIp}>
-              <CardHeader>
-                <Globe className="w-12 h-12 mx-auto mb-4 text-accent" />
-                <CardTitle>Join the Server</CardTitle>
-                <p className="text-white/70 text-sm">Copy IP and join today</p>
-              </CardHeader>
-              <CardContent className="font-mono text-xl">{serverIp}</CardContent>
+            <Card className="bg-white/10 border-white/20 text-white flex-1 hover:bg-white/20 transition-all cursor-pointer" onClick={copyIp} asChild>
+              <div>
+                <CardHeader>
+                  <Globe className="w-12 h-12 mx-auto mb-4 text-accent" />
+                  <CardTitle>Join the Server</CardTitle>
+                  <p className="text-white/70 text-sm">Copy IP and join today</p>
+                </CardHeader>
+                <CardContent className="font-mono text-xl">{serverIp}</CardContent>
+              </div>
             </Card>
             
             <Card className="bg-white/10 border-white/20 text-white flex-1 hover:bg-white/20 transition-all cursor-pointer" asChild>
