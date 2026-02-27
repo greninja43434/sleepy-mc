@@ -61,9 +61,11 @@ export function Navbar() {
                 {user ? user.username : "Login"}
               </Link>
             </Button>
-            <Button variant="default" className="gap-2 bg-accent hover:bg-accent/90">
-              <Store className="w-4 h-4" />
-              Store
+            <Button variant="default" className="gap-2 bg-accent hover:bg-accent/90" asChild>
+              <Link href="/store">
+                <Store className="w-4 h-4" />
+                Store
+              </Link>
             </Button>
           </div>
 
@@ -95,8 +97,10 @@ export function Navbar() {
                   <UserIcon className="w-5 h-5" />
                   {user ? user.username : "Account Login"}
                 </Link>
-                <Button className="w-full justify-start gap-3 bg-accent hover:bg-accent/90 mt-4">
-                  <Store className="w-4 h-4" /> Store
+                <Button className="w-full justify-start gap-3 bg-accent hover:bg-accent/90 mt-4" asChild>
+                  <Link href="/store" onClick={() => setIsOpen(false)}>
+                    <Store className="w-4 h-4" /> Store
+                  </Link>
                 </Button>
               </div>
             </SheetContent>
