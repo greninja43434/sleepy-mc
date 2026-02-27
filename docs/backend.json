@@ -1,79 +1,291 @@
 {
   "entities": {
-    "PlayerProfile": {
+    "ServerInfo": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "PlayerProfile",
+      "title": "ServerInfo",
       "type": "object",
-      "description": "Represents a player's profile on the SleepySMP Nexus website, storing personalized information and linking to their in-game identity. This entity assumes an external authentication system for login.",
+      "description": "Stores essential information about the Sleepy MC server for display on the website, including its IP address, Discord link, and detailed description.",
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique identifier for the PlayerProfile entity."
+          "description": "Unique identifier for the ServerInfo entity."
         },
-        "inGameName": {
+        "name": {
           "type": "string",
-          "description": "The player's in-game Minecraft username."
+          "description": "The official name of the Minecraft server, which is 'Sleepy MC'."
         },
-        "discordUserId": {
+        "serverIp": {
           "type": "string",
-          "description": "The player's unique identifier from Discord, used for linking accounts and community features. (Relationship: PlayerProfile 1:1 External Discord User)"
+          "description": "The IP address players use to connect to the Sleepy MC server, e.g., 'sleepysmp.zyvior.com'."
         },
-        "registeredDate": {
+        "discordLink": {
           "type": "string",
-          "description": "Timestamp when the player's profile was first created on the SleepySMP Nexus website.",
+          "description": "The URL for the official Sleepy MC Discord server.",
+          "format": "uri"
+        },
+        "gamemode": {
+          "type": "string",
+          "description": "The primary gamemode of the server, e.g., 'Economy SMP'."
+        },
+        "version": {
+          "type": "string",
+          "description": "The supported Minecraft version(s) for Sleepy MC, e.g., '1.12+'."
+        },
+        "description": {
+          "type": "string",
+          "description": "The full detailed marketing description of the Sleepy MC server, outlining its features, community, and gameplay loop."
+        },
+        "lastUpdated": {
+          "type": "string",
+          "description": "The date and time when this server information was last updated.",
           "format": "date-time"
         }
       },
       "required": [
         "id",
-        "inGameName",
-        "registeredDate"
+        "name",
+        "serverIp",
+        "discordLink",
+        "gamemode",
+        "version",
+        "description",
+        "lastUpdated"
       ]
     },
-    "TradingPost": {
+    "ContentPage": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "TradingPost",
+      "title": "ContentPage",
       "type": "object",
-      "description": "Represents a player-created post in the Trading Center, detailing items offered and items requested for trade.",
+      "description": "Represents a static content page on the Sleepy MC website, such as server rules, gameplay tutorials, or frequently asked questions.",
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique identifier for the TradingPost entity."
-        },
-        "authorId": {
-          "type": "string",
-          "description": "Reference to the PlayerProfile who created this trading post. (Relationship: PlayerProfile 1:N TradingPost)"
+          "description": "Unique identifier for the ContentPage entity."
         },
         "title": {
           "type": "string",
-          "description": "The concise heading or summary for the trading post, e.g., 'Selling Diamonds for Gold'."
+          "description": "The title of the content page, e.g., 'Server Rules' or 'Economy Tutorial'."
         },
-        "offeringDescription": {
+        "slug": {
           "type": "string",
-          "description": "A detailed description of the item(s) or service(s) the player is offering for trade."
+          "description": "A URL-friendly, unique identifier for the page, e.g., 'server-rules'."
         },
-        "requestingDescription": {
+        "content": {
           "type": "string",
-          "description": "A detailed description of the item(s) or service(s) the player is requesting in exchange."
+          "description": "The full content of the page, potentially formatted with HTML or Markdown."
         },
-        "postedDate": {
+        "category": {
           "type": "string",
-          "description": "Timestamp when the trading post was created and made visible.",
+          "description": "A categorization for the page, e.g., 'Rules', 'Tutorials', 'FAQ', to organize content."
+        },
+        "lastModifiedDate": {
+          "type": "string",
+          "description": "The date and time when the page content was last modified.",
           "format": "date-time"
-        },
-        "isActive": {
-          "type": "boolean",
-          "description": "A boolean indicating whether the trading post is currently active and displayed in the Trading Center."
         }
       },
       "required": [
         "id",
-        "authorId",
         "title",
-        "offeringDescription",
-        "requestingDescription",
-        "postedDate",
-        "isActive"
+        "slug",
+        "content",
+        "lastModifiedDate"
+      ]
+    },
+    "ResourceLink": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ResourceLink",
+      "type": "object",
+      "description": "Stores external links related to the Sleepy MC server, such as the in-game store, vote sites, or other social media channels.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ResourceLink entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "A display name for the link, e.g., 'Sleepy MC Store' or 'Vote Site #1'."
+        },
+        "url": {
+          "type": "string",
+          "description": "The URL of the external resource.",
+          "format": "uri"
+        },
+        "type": {
+          "type": "string",
+          "description": "The category or type of the resource, e.g., 'Store', 'Vote Site', 'Social Media', 'Discord'."
+        },
+        "description": {
+          "type": "string",
+          "description": "An optional brief description of the external resource."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "url",
+        "type"
+      ]
+    },
+    "UserAccount": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserAccount",
+      "type": "object",
+      "description": "Represents a user account on the Sleepy MC website for personalized experiences, such as viewing stats or managing preferences. Passwords and other sensitive authentication data are managed by an external system for security.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UserAccount entity."
+        },
+        "username": {
+          "type": "string",
+          "description": "The unique username chosen by the player for their website account on Sleepy MC."
+        },
+        "email": {
+          "type": "string",
+          "description": "The unique email address associated with the user's account.",
+          "format": "email"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "The date and time when the user account was created.",
+          "format": "date-time"
+        },
+        "lastLoginAt": {
+          "type": "string",
+          "description": "The date and time when the user last logged into their Sleepy MC website account.",
+          "format": "date-time"
+        },
+        "gamePlayerId": {
+          "type": "string",
+          "description": "An optional reference to the player's unique identifier within the external Minecraft game system, used for linking in-game statistics. (Relationship: UserAccount 1:1 GamePlayer (external))"
+        }
+      },
+      "required": [
+        "id",
+        "username",
+        "email",
+        "createdAt"
+      ]
+    },
+    "LeaderboardDefinition": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "LeaderboardDefinition",
+      "type": "object",
+      "description": "Defines the types of dynamic leaderboards available on the Sleepy MC website, along with metadata for display. The actual player data for these leaderboards is fetched from external game sources.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the LeaderboardDefinition entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "A unique internal name for the leaderboard, e.g., 'global_wealth' or 'lifesteal_kills'."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "The user-friendly display name for the leaderboard, e.g., 'Richest Players' or 'Lifesteal Champions'."
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief explanation of what the leaderboard tracks, e.g., 'Top players by in-game wealth'."
+        },
+        "gameStatKey": {
+          "type": "string",
+          "description": "The key or identifier used to query the corresponding statistic from the external game data source, e.g., 'wealth' or 'lifesteal_kills'."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "displayName",
+        "description",
+        "gameStatKey"
+      ]
+    },
+    "Trade": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Trade",
+      "type": "object",
+      "description": "Manages player-to-player trade requests on Sleepy MC, allowing users to propose exchanges of in-game items or currency, including trade status and initial communication.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Trade entity."
+        },
+        "proposerUserId": {
+          "type": "string",
+          "description": "Reference to the UserAccount of the player who initiated this trade proposal. (Relationship: UserAccount 1:N Trade)"
+        },
+        "recipientUserId": {
+          "type": "string",
+          "description": "Reference to the UserAccount of the player targeted by this trade proposal. (Relationship: UserAccount 1:N Trade)"
+        },
+        "status": {
+          "type": "string",
+          "description": "The current status of the trade, e.g., 'pending', 'accepted', 'rejected', 'completed', 'cancelled'."
+        },
+        "message": {
+          "type": "string",
+          "description": "An optional initial message from the proposer to the recipient regarding the trade. This field supports the communication aspect of locking a trade."
+        },
+        "tradeInitiatedAt": {
+          "type": "string",
+          "description": "The date and time when the trade request was first created.",
+          "format": "date-time"
+        },
+        "tradeUpdatedAt": {
+          "type": "string",
+          "description": "The date and time when the trade status or details were last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "proposerUserId",
+        "recipientUserId",
+        "status",
+        "tradeInitiatedAt",
+        "tradeUpdatedAt"
+      ]
+    },
+    "TradeItem": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "TradeItem",
+      "type": "object",
+      "description": "Represents a single item or currency amount that is part of a player-to-player trade on Sleepy MC, indicating whether it's offered or requested.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the TradeItem entity."
+        },
+        "tradeId": {
+          "type": "string",
+          "description": "Reference to the Trade this item belongs to. (Relationship: Trade 1:N TradeItem)"
+        },
+        "type": {
+          "type": "string",
+          "description": "Indicates if this item is 'offered' by the trade proposer or 'requested' by the trade proposer (from the recipient)."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the item or currency, e.g., 'Diamond Sword', 'Gold Ingots', '500 Shards'."
+        },
+        "quantity": {
+          "type": "number",
+          "description": "The amount or count of the item/currency involved in this part of the trade."
+        },
+        "description": {
+          "type": "string",
+          "description": "An optional detailed description or attributes of the item, e.g., 'Sharpness V, Unbreaking III' for an item, or specific details for a currency amount."
+        }
+      },
+      "required": [
+        "id",
+        "tradeId",
+        "type",
+        "name",
+        "quantity"
       ]
     }
   },
@@ -86,38 +298,110 @@
   "firestore": {
     "structure": [
       {
-        "path": "/playerProfiles/{userId}",
+        "path": "/server_info/main",
         "definition": {
-          "entityName": "PlayerProfile",
+          "entityName": "ServerInfo",
           "schema": {
-            "$ref": "#/backend/entities/PlayerProfile"
+            "$ref": "#/backend/entities/ServerInfo"
           },
-          "description": "Stores individual player profile information, accessible only by the owning user. The document ID (`userId`) is directly derived from `request.auth.uid`.",
+          "description": "Stores core information about the Sleepy MC server. This is a single, publicly readable document, typically managed by administrators."
+        }
+      },
+      {
+        "path": "/content_pages/{pageId}",
+        "definition": {
+          "entityName": "ContentPage",
+          "schema": {
+            "$ref": "#/backend/entities/ContentPage"
+          },
+          "description": "Publicly accessible static content pages (e.g., rules, tutorials). Each document represents a single page."
+        }
+      },
+      {
+        "path": "/resource_links/{linkId}",
+        "definition": {
+          "entityName": "ResourceLink",
+          "schema": {
+            "$ref": "#/backend/entities/ResourceLink"
+          },
+          "description": "Publicly accessible links to external resources (e.g., store, vote sites, Discord).",
           "params": [
             {
-              "name": "userId",
-              "description": "The unique ID of the player, corresponding to `request.auth.uid`."
+              "name": "linkId",
+              "description": "The unique identifier for the external resource link."
             }
           ]
         }
       },
       {
-        "path": "/tradingPosts/{tradingPostId}",
+        "path": "/users/{userId}",
         "definition": {
-          "entityName": "TradingPost",
+          "entityName": "UserAccount",
           "schema": {
-            "$ref": "#/backend/entities/TradingPost"
+            "$ref": "#/backend/entities/UserAccount"
           },
-          "description": "A publicly viewable collection of trading posts for players. Includes denormalized 'authorId' for authorization independence, allowing any user to read (QAPs for list) but only the 'authorId' to manage their own posts.",
+          "description": "Stores individual user account data for Sleepy MC website access. Ownership is path-based: `request.auth.uid` must match `{userId}`.",
           "params": [
             {
-              "name": "tradingPostId",
-              "description": "The unique ID of the trading post."
+              "name": "userId",
+              "description": "The unique Firebase Authentication UID of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/leaderboard_definitions/{leaderboardId}",
+        "definition": {
+          "entityName": "LeaderboardDefinition",
+          "schema": {
+            "$ref": "#/backend/entities/LeaderboardDefinition"
+          },
+          "description": "Defines the types of leaderboards available on the website. Publicly accessible definitions.",
+          "params": [
+            {
+              "name": "leaderboardId",
+              "description": "The unique identifier for the leaderboard definition."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/trades/{tradeId}",
+        "definition": {
+          "entityName": "Trade",
+          "schema": {
+            "$ref": "#/backend/entities/Trade"
+          },
+          "description": "Stores player-to-player trade proposals. Includes `proposerUserId` and `recipientUserId` for direct authorization, enabling efficient rule evaluation without `get()` calls to other documents.",
+          "params": [
+            {
+              "name": "tradeId",
+              "description": "The unique identifier for the trade proposal."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/trades/{tradeId}/items/{itemId}",
+        "definition": {
+          "entityName": "TradeItem",
+          "schema": {
+            "$ref": "#/backend/entities/TradeItem"
+          },
+          "description": "Represents an individual item or currency within a specific trade. Includes denormalized `proposerUserId`, `recipientUserId`, and `status` from the parent `Trade` for authorization independence, allowing atomic operations and simplified security rules.",
+          "params": [
+            {
+              "name": "tradeId",
+              "description": "The unique identifier of the parent trade."
+            },
+            {
+              "name": "itemId",
+              "description": "The unique identifier for the item within the trade."
             }
           ]
         }
       }
     ],
-    "reasoning": "The recommended Firestore structure is designed to be secure, scalable, and highly debuggable, specifically addressing Authorization Independence and Query Accessibility Patterns (QAPs) as core principles. For `PlayerProfile` entities, a path-based ownership model is used: `/playerProfiles/{userId}`. Each document in this collection is uniquely identified by the user's `uid` (from `request.auth.uid`), ensuring that users can only access their own profiles. This structure inherently provides Authorization Independence as the `userId` in the path directly verifies ownership without needing to fetch data from other documents.\n\nFor `TradingPost` entities, a top-level collection `/tradingPosts/{tradingPostId}` is chosen. This design explicitly supports the 'Trading Center' feature where all players need to be able to browse available trade offers (QAPs: `list` operations). To maintain Authorization Independence for write operations, each `TradingPost` document includes a denormalized `authorId` field. This means that security rules can verify `request.auth.uid == resource.data.authorId` directly on the `TradingPost` document itself, eliminating the need for `get()` calls to the parent `PlayerProfile` document to determine ownership. This ensures atomic operations, simplifies rule logic, and enhances debuggability. The `isActive` field in `TradingPost` further provides explicit state management, rather than relying on inferred states.\n\nThis segregation of `PlayerProfile` (private, user-specific) and `TradingPost` (publicly readable, author-managed) into distinct collections with appropriate denormalization for authorization context ensures that each collection has a homogeneous security posture, simplifying rule sets and making them robust."
+    "reasoning": "The Firestore structure is designed to be secure, scalable, and debuggable, adhering to the core design principles and strategy mandates. \n\n**Authorization Independence (CRITICAL):**\n1.  **ServerInfo, ContentPage, ResourceLink, LeaderboardDefinition:** These collections are public or admin-managed. Access rules are simple (e.g., all read, admins write) and do not depend on data from other documents or parent collections, thus inherently achieving authorization independence.\n2.  **UserAccount:** Stored in `/users/{userId}`, access is path-based. A user's data is secured by matching `request.auth.uid` with the `{userId}` wildcard, ensuring that users can only read/write their own account information without needing `get()` calls to other documents.\n3.  **Trade:** Stored as a top-level collection `/trades/{tradeId}`. This collection stores `proposerUserId` and `recipientUserId` directly within each `Trade` document. This denormalization is crucial for authorization independence. Rules can directly check `request.auth.uid` against these fields to determine if a user is a participant in a trade, without performing `get()` operations on other user documents. This enables atomic updates and robust security.\n4.  **TradeItem:** Stored as a subcollection `/trades/{tradeId}/items/{itemId}`. To achieve authorization independence for `TradeItem` documents, the `proposerUserId`, `recipientUserId`, and `status` from the parent `Trade` document are denormalized into *each* `TradeItem` document. This allows security rules for `TradeItem` to evaluate access based solely on the data present in the `TradeItem` document itself, eliminating `get()` calls to the parent `Trade` document. For example, rules can permit modifications to a `TradeItem` only if the `request.auth.uid` matches either the denormalized `proposerUserId` or `recipientUserId`, and the denormalized `status` is 'pending'.\n\n**Querying for Authorization & QAPs (Rules are not Filters):**\n1.  **Public Collections (ServerInfo, ContentPage, ResourceLink, LeaderboardDefinition):** These collections are designed for global read access, making `list` operations straightforward and efficient without filtering by rules. Security rules will simply allow `read` for all authenticated and unauthenticated users.\n2.  **UserAccount:** While direct `list` on `/users` might be restricted or display only public profiles (not explicitly requested here, but a common pattern), individual `get('/users/{userId}')` operations are efficient and secured by path-based ownership. \n3.  **Trade:** For a user to view their own trades (as proposer or recipient), a query like `firestore.collection('trades').where('proposerUserId', '==', request.auth.uid).get()` or `firestore.collection('trades').where('recipientUserId', '==', request.auth.uid).get()` can be used. Since `proposerUserId` and `recipientUserId` are fields within the `Trade` document, these queries are efficient and conform to QAPs (rules are not filters, the query *defines* what the user is allowed to see).\n4.  **TradeItem:** Similarly, to list items for a specific trade where the user is a participant, a client-side query on `/trades/{tradeId}/items` can be performed, and the security rules will validate `read` access based on the denormalized `proposerUserId` and `recipientUserId` within each `TradeItem` document. This ensures that only authorized users can list the items belonging to their trades."
   }
 }

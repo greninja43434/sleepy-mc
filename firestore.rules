@@ -1,36 +1,39 @@
 /**
- * SLEEPYSMP NEXUS - FIRESTORE SECURITY RULES
- * 
- * Core Philosophy:
- * This ruleset implements a robust security model for the SleepySMP Nexus community. 
- * It prioritizes strict user-ownership for private profile data while enabling a 
- * public marketplace for the Trading Center. 
+ * Sleepy MC - Firestore Security Rules
  *
- * Data Structure:
- * 1. /playerProfiles/{userId}: Private, user-centric documents identified by the 
- *    Firebase Auth UID. This ensures a 1:1 mapping between identity and data.
- * 2. /tradingPosts/{tradingPostId}: A flat, top-level collection containing all 
- *    active trade offers.
+ * CORE PHILOSOPHY:
+ * This ruleset enforces a strict user-ownership model for accounts and a shared-participant 
+ * model for trading. Data required for authorization (like user IDs) is denormalized 
+ * directly onto documents to ensure high performance and avoid costly cross-document lookups.
  *
- * Key Security Decisions:
- * - Ownership Denormalization: All trading posts include an 'authorId' field. 
- *   This allows the security rules to verify write permissions instantly without 
- *   costly 'get()' lookups to the profile collection.
- * - Path-Based Authorization: Player profiles are secured by matching the 
- *   document ID directly against the 'request.auth.uid'.
- * - Public Discovery: Trading posts are publicly listable to allow all players 
- *   to browse trades, but modifications are strictly limited to the original author.
- * - Structural Segregation: Private player data is kept in a separate root 
- *   collection from public community content to prevent accidental data leaks.
+ * DATA STRUCTURE:
+ * - Public Data: /server_info, /content_pages, /resource_links, /leaderboard_definitions
+ * - Private User Data: /users/{userId}
+ * - Collaborative Data: /trades/{tradeId} and its subcollection /items/{itemId}
+ *
+ * KEY SECURITY DECISIONS:
+ * 1. Public Read/Admin Write: Static content and server metadata are readable by all but
+ *    restricted from client-side writes.
+ * 2. Path-Based Ownership: User accounts are protected by matching the Firebase Auth UID
+ *    directly to the document ID in the /users/ collection.
+ * 3. Participant-Only Trades: Access to trade proposals and their items is strictly limited 
+ *    to the two players involved (the proposer and the recipient).
+ * 4. Relational Integrity: On creation and update, rules ensure that critical fields like
+ *    'proposerUserId' match the authenticated user and remain immutable.
+ *
+ * DENORMALIZATION FOR AUTHORIZATION:
+ * To optimize performance, the 'proposerUserId' and 'recipientUserId' are stored directly 
+ * on both the 'Trade' document and every 'TradeItem' document. This allows the rules 
+ * to verify access permissions without needing to use get() to look up parent documents.
  */
 
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // --- Helper Functions ---
+    // --- GLOBAL HELPER FUNCTIONS ---
 
-    /** Checks if the request is from an authenticated user. */
+    /** Checks if the request is from a signed-in user. */
     function isSignedIn() {
       return request.auth != null;
     }
@@ -40,55 +43,116 @@ service cloud.firestore {
       return isSignedIn() && request.auth.uid == userId;
     }
 
-    /** 
-     * Checks if the user owns the existing resource. 
-     * Used for update and delete operations to ensure the document exists and is owned.
-     */
-    function isExistingOwner(ownerId) {
-      return resource != null && isSignedIn() && request.auth.uid == ownerId;
+    /** Checks if a document exists and the current user is the owner. */
+    function isExistingOwner(userId) {
+      return resource != null && isOwner(userId);
     }
 
-    // --- Collection Rules ---
+    /** Checks if the user is either the proposer or the recipient of a trade. */
+    function isParticipant(proposerId, recipientId) {
+      return isSignedIn() && (request.auth.uid == proposerId || request.auth.uid == recipientId);
+    }
+
+    /** Checks if a trade document exists and the user is a participant. */
+    function isExistingParticipant(proposerId, recipientId) {
+      return resource != null && isParticipant(proposerId, recipientId);
+    }
+
+    // --- COLLECTION RULES ---
 
     /**
-     * @description Rules for player-specific profile data. Access is restricted to the account owner.
-     * @path /playerProfiles/{userId}
-     * @allow (get) If the authenticated user's UID is 'abc' and the requested document ID is 'abc'.
-     * @deny (list) If a user attempts to list all player profiles (restricted to individual owner).
-     * @principle Restricts access to a user's own data tree and validates path consistency.
+     * @description Publicly readable server information managed by admins.
+     * @path /server_info/main
+     * @allow get, list: (any user)
+     * @deny create, update, delete: (any user)
+     * @principle Read-only public metadata.
      */
-    match /playerProfiles/{userId} {
-      allow get: if isOwner(userId);
-      allow list: if isOwner(userId);
-      
-      // On create, ensure the user is writing to their own ID and the internal ID matches the path.
+    match /server_info/main {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    /**
+     * @description Static content pages for rules, tutorials, and FAQs.
+     * @path /content_pages/{pageId}
+     * @allow get, list: (any user)
+     * @deny create, update, delete: (any user)
+     * @principle Read-only static content.
+     */
+    match /content_pages/{pageId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    /**
+     * @description External resource links like the store or Discord.
+     * @path /resource_links/{linkId}
+     * @allow get, list: (any user)
+     * @deny create, update, delete: (any user)
+     * @principle Read-only resource directory.
+     */
+    match /resource_links/{linkId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    /**
+     * @description User account documents containing preferences and basic profile info.
+     * @path /users/{userId}
+     * @allow get, list, create, update: (userId matches auth.uid)
+     * @deny create: (mismatched userId), update: (changing id field)
+     * @principle Path-based ownership and relational integrity.
+     */
+    match /users/{userId} {
+      allow get, list: if isOwner(userId);
       allow create: if isOwner(userId) && request.resource.data.id == userId;
-      
-      // On update, ensure ownership, existence, and that the ID field remains immutable.
       allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
-      
       allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description Rules for the Trading Center. Publicly readable; writes restricted to the author.
-     * @path /tradingPosts/{tradingPostId}
-     * @allow (create) If authenticated user 'abc' sets 'authorId' to 'abc'.
-     * @deny (update) If user 'def' attempts to modify a post where 'authorId' is 'abc'.
-     * @principle Enforces document ownership for writes while allowing public listability.
+     * @description Definitions for various in-game leaderboards.
+     * @path /leaderboard_definitions/{leaderboardId}
+     * @allow get, list: (any user)
+     * @deny create, update, delete: (any user)
+     * @principle Read-only leaderboard metadata.
      */
-    match /tradingPosts/{tradingPostId} {
-      // Trading posts are public for all users (including anonymous/unauthenticated if necessary).
+    match /leaderboard_definitions/{leaderboardId} {
       allow get, list: if true;
-      
-      // Validate that the creator is the person logged in.
-      allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
-      
-      // Validate ownership against the existing document's authorId and ensure authorId cannot be changed.
-      allow update: if isExistingOwner(resource.data.authorId) && request.resource.data.authorId == resource.data.authorId;
-      
-      allow delete: if isExistingOwner(resource.data.authorId);
+      allow create, update, delete: if false;
     }
 
+    /**
+     * @description Trade proposals between players.
+     * @path /trades/{tradeId}
+     * @allow get, list: (auth.uid is proposer or recipient)
+     * @allow create: (proposerUserId matches auth.uid)
+     * @deny update: (changing proposer/recipient IDs)
+     * @principle Shared access restricted to specific participants.
+     */
+    match /trades/{tradeId} {
+      allow get: if isParticipant(resource.data.proposerUserId, resource.data.recipientUserId);
+      allow list: if isSignedIn() && (resource.data.proposerUserId == request.auth.uid || resource.data.recipientUserId == request.auth.uid);
+      allow create: if isSignedIn() && request.resource.data.proposerUserId == request.auth.uid;
+      allow update: if isExistingParticipant(resource.data.proposerUserId, resource.data.recipientUserId) 
+                    && request.resource.data.proposerUserId == resource.data.proposerUserId
+                    && request.resource.data.recipientUserId == resource.data.recipientUserId;
+      allow delete: if isExistingParticipant(resource.data.proposerUserId, resource.data.recipientUserId);
+
+      /**
+       * @description Items or currency included in a specific trade.
+       * @path /trades/{tradeId}/items/{itemId}
+       * @allow get, list, create, update: (auth.uid is proposer or recipient using denormalized IDs)
+       * @principle Denormalized authorization for subcollections.
+       */
+      match /items/{itemId} {
+        allow get: if isParticipant(resource.data.proposerUserId, resource.data.recipientUserId);
+        allow list: if isSignedIn() && (resource.data.proposerUserId == request.auth.uid || resource.data.recipientUserId == request.auth.uid);
+        allow create: if isParticipant(request.resource.data.proposerUserId, request.resource.data.recipientUserId);
+        allow update: if isExistingParticipant(resource.data.proposerUserId, resource.data.recipientUserId)
+                      && request.resource.data.proposerUserId == resource.data.proposerUserId;
+        allow delete: if isExistingParticipant(resource.data.proposerUserId, resource.data.recipientUserId);
+      }
+    }
   }
 }
