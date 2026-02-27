@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
-import { Plus, ArrowRightLeft, User, Calendar, Trash2, MessageCircle, Lock, Unlock } from "lucide-react";
+import { Plus, ArrowRightLeft, User, Calendar, Trash2, MessageCircle, Lock, Unlock, Ghost } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
@@ -42,28 +42,9 @@ export default function TradingCenter() {
     if (savedPosts) {
       setPosts(JSON.parse(savedPosts));
     } else {
-      const initialPosts: TradePost[] = [
-        {
-          id: "1",
-          title: "Selling Diamond Ore",
-          offering: "32x Diamond Ore",
-          requesting: "15,000 Shards",
-          author: "SleepyKing",
-          date: new Date().toLocaleDateString(),
-          isLocked: false
-        },
-        {
-          id: "2",
-          title: "Netherite Scrap Wanted",
-          offering: "Stacks of Iron and Gold",
-          requesting: "Netherite Scraps (any amount)",
-          author: "DreamWalker",
-          date: new Date().toLocaleDateString(),
-          isLocked: false
-        }
-      ];
-      setPosts(initialPosts);
-      localStorage.setItem("sleepy_trades", JSON.stringify(initialPosts));
+      // Empty initial state to remove mock data/bots
+      setPosts([]);
+      localStorage.setItem("sleepy_trades", JSON.stringify([]));
     }
   }, []);
 
@@ -205,10 +186,10 @@ export default function TradingCenter() {
       )}
 
       {posts.length === 0 ? (
-        <div className="text-center py-20 border-2 border-dashed rounded-3xl opacity-50">
-          <ArrowRightLeft className="w-16 h-16 mx-auto mb-4" />
-          <h2 className="text-2xl font-semibold">No active trades</h2>
-          <p>Click the + button to start the market!</p>
+        <div className="text-center py-20 border-2 border-dashed rounded-3xl opacity-30 flex flex-col items-center justify-center">
+          <Ghost className="w-16 h-16 mb-4" />
+          <h2 className="text-2xl font-semibold">The market is quiet...</h2>
+          <p>Be the first to post a trade offer!</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
