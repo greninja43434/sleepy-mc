@@ -10,11 +10,11 @@
     --card-foreground: 222.2 84% 4.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
-    --primary: 221 83% 28%; /* Darker Blue */
+    --primary: 221 83% 18%; /* Darker, more premium Blue */
     --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
+    --secondary: 210 20% 98%; /* Neutral light grey */
     --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
+    --muted: 210 20% 96.1%;
     --muted-foreground: 215.4 16.3% 46.9%;
     --accent: 142.1 76.2% 36.3%; /* Vibrant Green */
     --accent-foreground: 210 40% 98%;
@@ -22,22 +22,22 @@
     --destructive-foreground: 210 40% 98%;
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 221 83% 28%;
+    --ring: 221 83% 18%;
     --radius: 0.75rem;
   }
 
   .dark {
-    --background: 0 0% 0%; /* Pure Black */
+    --background: 0 0% 0%; /* Pure Black for requested high contrast */
     --foreground: 210 40% 98%;
     --card: 0 0% 5%;
     --card-foreground: 210 40% 98%;
     --popover: 0 0% 5%;
     --popover-foreground: 210 40% 98%;
-    --primary: 217.2 91.2% 50%; /* Darker blue in dark mode too */
+    --primary: 217.2 91.2% 40%; /* Adjusted for dark mode visibility */
     --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
+    --secondary: 217.2 32.6% 12%;
     --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
+    --muted: 217.2 32.6% 12%;
     --muted-foreground: 215 20.2% 65.1%;
     --accent: 142.1 70.6% 45.3%;
     --accent-foreground: 210 40% 98%;

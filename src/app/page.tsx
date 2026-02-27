@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Copy, Users, Zap, Pickaxe, Coins, Globe } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import Link from "next/link";
 
 export default function Home() {
   const { toast } = useToast();
@@ -132,7 +133,7 @@ export default function Home() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div className="relative aspect-video rounded-3xl overflow-hidden shadow-2xl bg-muted">
-              {economyImage ? (
+              {economyImage && (
                 <Image 
                   src={economyImage.imageUrl} 
                   alt="Minecraft Economy"
@@ -140,10 +141,6 @@ export default function Home() {
                   className="object-cover"
                   data-ai-hint="minecraft economy"
                 />
-              ) : (
-                <div className="flex items-center justify-center h-full text-muted-foreground italic">
-                  Image Loading...
-                </div>
               )}
             </div>
             <div className="space-y-8">
@@ -169,7 +166,7 @@ export default function Home() {
                 </div>
               </div>
               <Button size="lg" className="mt-4 bg-primary px-8" asChild>
-                <a href="/info">View All Rules & Features</a>
+                <Link href="/info">View All Rules & Features</Link>
               </Button>
             </div>
           </div>
