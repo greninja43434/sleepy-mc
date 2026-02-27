@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
@@ -281,7 +280,7 @@ export default function StorePage() {
               disabled={cart.length === 0}
               asChild
             >
-              <a href="https://cash.app/$RohithMenikonda" target="_blank">
+              <a href="https://cash.app/$sleepyroyt" target="_blank">
                 <CreditCard className="w-6 h-6 group-hover:scale-110 transition-transform" />
                 Checkout via CashApp
                 <ExternalLink className="w-5 h-5 opacity-50" />
